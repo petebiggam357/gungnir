@@ -20,7 +20,44 @@
 
 **Gungnir** (`0.0.1-alpha`) is a cross-platform desktop application and puzzle-adventure game built with **Electron, React, TypeScript, Vite, and Tailwind CSS**.
 
-Before entering the Grand Virtual Library, the seeker must unbind **33 interactive, animated puzzles** rooted in historical mysteries, ancient alphabets, sacred geometry, alchemy, astronomy, and mythological lore. Once inside, the seeker explores a living esoteric observatory—scanning candlelit bookshelves with an **Arcane Lens**, browsing **12 source-cited Mystery School Vaults**, tracing cross-cultural connections in the **Syncretism Constellation**, scrubbing history in the **Sacred Atlas**, inspecting **Sacred Glyph Anatomy**, and reading curated **public-domain** texts.
+Before entering the Grand Virtual Library, the seeker must unbind **33 interactive, animated puzzles** rooted in historical mysteries, ancient alphabets, sacred geometry, alchemy, astronomy, and mythological lore. Once inside, the seeker explores a living esoteric observatory—walking a candlelit 3D library, studying Latin in the **Schola Latina**, browsing **12 source-cited Mystery School Vaults**, tracing cross-cultural connections in the **Syncretism Constellation**, scrubbing history on the **3D Sacred Atlas Globe**, inspecting **Sacred Glyph Anatomy**, and reading **91 curated public-domain** texts.
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/sanctum-gate.png" alt="Sanctum Gate Landing Screen" width="100%" /><br/>
+      <strong>Sanctum Gate &amp; Threshold</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/3d-library.png" alt="3D Walkable Grand Library" width="100%" /><br/>
+      <strong>3D Walkable Grand Library, Gramophone &amp; Emerald Tablet Replica</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/puzzle-chamber.png" alt="33-Puzzle Initiation Chamber" width="100%" /><br/>
+      <strong>33-Puzzle Initiation Gate (Cipher Wheels &amp; 8 Mechanics)</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/schola-latina.png" alt="Schola Latina Latin Course" width="100%" /><br/>
+      <strong>Schola Latina — 18-Lesson Classical &amp; Hermetic Latin Academy</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/sacred-atlas.png" alt="3D Sacred Atlas Antique Globe" width="100%" /><br/>
+      <strong>3D Antique Library Globe &amp; Historical Timeline (1600 BCE – 1700 CE)</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/mystery-vaults.png" alt="12 Ancient Mystery School Vaults" width="100%" /><br/>
+      <strong>12 Source-Cited Mystery School Vaults</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 
