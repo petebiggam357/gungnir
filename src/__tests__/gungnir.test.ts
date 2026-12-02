@@ -30,11 +30,34 @@ describe('Gungnir 33-Puzzle Initiation Suite', () => {
     expect(aether).toHaveLength(11);
   });
 
-  it('has valid mechanic configurations for every puzzle', () => {
+  it('has valid and mathematically solvable mechanic configurations for every puzzle', () => {
+    const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     for (const p of PUZZLES_33) {
       if (p.mechanic === 'cipher_wheel') {
         expect(p.config.encodedText).toBeTruthy();
         expect(p.config.targetPlaintext).toBeTruthy();
+        const encoded = (p.config.encodedText || '').toUpperCase();
+        const target = (p.config.targetPlaintext || '').toUpperCase();
+        if (p.config.cipherType === 'atbash') {
+          const dec = encoded
+            .split('')
+            .map((ch) => {
+              const i = ALPHA.indexOf(ch);
+              return i === -1 ? ch : ALPHA[25 - i];
+            })
+            .join('');
+          expect(dec).toBe(target);
+        } else {
+          const shift = p.config.expectedShift ?? 0;
+          const dec = encoded
+            .split('')
+            .map((ch) => {
+              const i = ALPHA.indexOf(ch);
+              return i === -1 ? ch : ALPHA[(i - shift + 26) % 26];
+            })
+            .join('');
+          expect(dec).toBe(target);
+        }
       } else if (p.mechanic === 'magic_square') {
         expect(p.config.gridSize).toBeGreaterThanOrEqual(3);
         expect(p.config.targetSum).toBeGreaterThan(0);
@@ -43,6 +66,10 @@ describe('Gungnir 33-Puzzle Initiation Suite', () => {
       } else if (p.mechanic === 'sigil_trace') {
         expect(p.config.nodes?.length).toBeGreaterThanOrEqual(3);
         expect(p.config.targetPath?.length).toBeGreaterThanOrEqual(3);
+        const nodeIds = new Set((p.config.nodes || []).map((n) => n.id));
+        for (const step of p.config.targetPath || []) {
+          expect(nodeIds.has(step)).toBe(true);
+        }
       }
     }
   });

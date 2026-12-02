@@ -172,11 +172,11 @@ export const PUZZLES_33: PuzzleDefinition[] = [
     tradition: 'Greco-Egyptian Hermeticism',
     era: 'c. 6th–8th Century CE',
     mechanic: 'sigil_trace',
-    prompt: 'Trace the Hermetic Seal of Correspondence: Top (Above) → Center (Nexus) → Bottom (Below) → Center → Top.',
+    prompt: 'Trace the Hermetic Cross of Correspondence: As Above → The One → So Below → Sol → Luna.',
     codexTitle: 'Quod est inferius est sicut quod est superius',
     codexLore:
       'Translated into Latin from Arabic sources (Kitab Sirr al-Khaliqa) and later rendered into English by Sir Isaac Newton, the Emerald Tablet condenses alchemy into cosmic correspondence.',
-    hint: 'Connect nodes in sequence: ABOVE → NEXUS → BELOW → NEXUS.',
+    hint: 'Connect nodes in sequence: As Above (Top) → The One (Center) → So Below (Bottom) → Sol (Left) → Luna (Right).',
     config: {
       nodes: [
         { id: 'ABOVE', label: 'As Above', x: 50, y: 18 },
@@ -722,7 +722,7 @@ export const PUZZLES_33: PuzzleDefinition[] = [
     hint: 'Rotate the wheel to shift +1 (H → G, V → U, O → N, etc.).',
     config: {
       cipherType: 'caesar',
-      encodedText: 'HVOHOPS',
+      encodedText: 'HVOHOJS',
       targetPlaintext: 'GUNGNIR',
       expectedShift: 1
     }
