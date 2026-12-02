@@ -23,6 +23,8 @@ interface Props {
   councilUnlocked: boolean;
   solvedCount: number;
   soundMuted: boolean;
+  uiTextScale: number;
+  onChangeTextScale: (scale: number) => void;
   onNavigate: (view: AppView) => void;
   onToggleMute: () => void;
 }
@@ -34,6 +36,8 @@ export const AstrolabeHUD: React.FC<Props> = ({
   councilUnlocked,
   solvedCount,
   soundMuted,
+  uiTextScale,
+  onChangeTextScale,
   onNavigate,
   onToggleMute
 }) => {
@@ -71,7 +75,7 @@ export const AstrolabeHUD: React.FC<Props> = ({
       {/* Bottom Diegetic Brass Astrolabe Dock (subtle auto-recede during 3D exploration) */}
       <nav
         aria-label="Living Astrolabe Navigation"
-        className={`fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-brass/45 bg-obsidian/80 px-3 py-1.5 shadow-[0_0_35px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity duration-300 ${
+        className={`fixed bottom-4 left-1/2 z-40 flex max-w-[97vw] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-brass/45 bg-obsidian/85 px-2.5 py-1.5 shadow-[0_0_35px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity duration-300 ${
           activeView === 'library' ? 'opacity-65 hover:opacity-100' : 'opacity-100'
         }`}
       >
@@ -121,6 +125,30 @@ export const AstrolabeHUD: React.FC<Props> = ({
 
         <div className="mx-1 h-5 w-px bg-brass/30" />
 
+        {/* Quick Global Text Size Controls (A- / A+) */}
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            onChangeTextScale(uiTextScale - 8);
+          }}
+          className="rounded-full px-1.5 py-1 font-serif text-xs font-bold text-brass hover:bg-brass/15 hover:text-gold"
+          title="Decrease Game Text Size"
+        >
+          A-
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            onChangeTextScale(uiTextScale + 8);
+          }}
+          className="rounded-full px-1.5 py-1 font-serif text-sm font-bold text-brass hover:bg-brass/15 hover:text-gold"
+          title="Increase Game Text Size"
+        >
+          A+
+        </button>
+
         <button
           type="button"
           onClick={onToggleMute}
@@ -148,7 +176,39 @@ export const AstrolabeHUD: React.FC<Props> = ({
             Gungnir v0.0.1-alpha • Open-Source Esoteric Library
           </p>
 
+          {/* Global Game Text Size Control */}
           <div className="mt-4 rounded-xl border border-brass/30 bg-void/80 p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-parchment">Global Text Size</span>
+              <span className="font-mono font-bold text-aether">{uiTextScale}%</span>
+            </div>
+            <div className="mt-2.5 grid grid-cols-4 gap-1.5">
+              {[
+                { label: '100%', val: 100 },
+                { label: '118%', val: 118 },
+                { label: '132%', val: 132 },
+                { label: '145%', val: 145 }
+              ].map((preset) => (
+                <button
+                  key={preset.val}
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onChangeTextScale(preset.val);
+                  }}
+                  className={`rounded-lg py-1 text-[11px] font-bold transition ${
+                    Math.abs(uiTextScale - preset.val) <= 4
+                      ? 'bg-gradient-to-r from-brass to-gold text-obsidian'
+                      : 'border border-brass/30 bg-obsidian text-vellum/80 hover:border-gold hover:text-gold'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-3 rounded-xl border border-brass/30 bg-void/80 p-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-parchment">Initiation Seals Unbound</span>
               <span className="font-mono font-bold text-gold">{solvedCount} / 33</span>

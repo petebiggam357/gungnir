@@ -91,6 +91,7 @@ export interface GungnirState {
   councilUnlocked: boolean;
   completedLatinLessons: string[];
   discoveredLatinSecrets: string[];
+  uiTextScale: number;
 }
 
 export type LibraryWingId =

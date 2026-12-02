@@ -40,6 +40,11 @@ export const App: React.FC = () => {
     }
   }, [state, loaded]);
 
+  useEffect(() => {
+    const scale = Math.max(95, Math.min(150, state.uiTextScale || 118));
+    document.documentElement.style.fontSize = `${scale}%`;
+  }, [state.uiTextScale]);
+
   const libraryUnlocked = state.solvedPuzzles.length >= 33;
   const secretKeys = state.secretKeys || [];
   const councilAccessible = state.councilUnlocked || secretKeys.length >= 3;
@@ -230,6 +235,13 @@ export const App: React.FC = () => {
         councilUnlocked={state.councilUnlocked}
         solvedCount={state.solvedPuzzles.length}
         soundMuted={state.soundMuted}
+        uiTextScale={state.uiTextScale || 118}
+        onChangeTextScale={(nextScale) =>
+          setState((prev) => ({
+            ...prev,
+            uiTextScale: Math.max(95, Math.min(150, nextScale))
+          }))
+        }
         onNavigate={(v) => setView(v)}
         onToggleMute={() =>
           setState((prev) => {
