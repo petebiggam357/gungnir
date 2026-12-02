@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <strong>An open-source, interactive Arcane Observatory &amp; "Erowid for Ancient Mystery Schools"</strong><br/>
-  33 Animated Codex Trials • Interactive Grand Library &amp; Arcane Lens • 12 Mystery School Vaults • Public-Domain Texts
+  <strong>An open-source, interactive 3D Arcane Observatory &amp; Ancient Mystery School Library</strong><br/>
+  33 Animated Codex Trials • 3D Walkable Library &amp; Celestial Dome • 12 Mystery School Vaults • 43 Public-Domain Tomes
 </p>
 
 ---
