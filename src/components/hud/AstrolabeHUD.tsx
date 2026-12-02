@@ -22,10 +22,8 @@ interface Props {
   councilAccessible: boolean;
   councilUnlocked: boolean;
   solvedCount: number;
-  archivistSandbox: boolean;
   soundMuted: boolean;
   onNavigate: (view: AppView) => void;
-  onToggleSandbox: () => void;
   onToggleMute: () => void;
 }
 
@@ -35,10 +33,8 @@ export const AstrolabeHUD: React.FC<Props> = ({
   councilAccessible,
   councilUnlocked,
   solvedCount,
-  archivistSandbox,
   soundMuted,
   onNavigate,
-  onToggleSandbox,
   onToggleMute
 }) => {
   const [showSettings, setShowSettings] = useState(false);
@@ -108,7 +104,7 @@ export const AstrolabeHUD: React.FC<Props> = ({
                 soundEngine.playClick();
                 onNavigate(item.id);
               }}
-              title={locked ? 'Solve all 33 Trials (or enable Archivist Sandbox) to enter' : item.label}
+              title={locked ? 'Solve all 33 Initiation Trials to unseal the Grand Library' : item.label}
               className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 active
                   ? 'bg-gradient-to-r from-brass to-gold font-bold text-obsidian shadow'
@@ -152,27 +148,22 @@ export const AstrolabeHUD: React.FC<Props> = ({
             Gungnir v0.0.1-alpha • Open-Source Esoteric Library
           </p>
 
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-brass/30 bg-void/80 p-3">
-            <div>
-              <div className="text-xs font-semibold text-parchment">Archivist Sandbox</div>
-              <div className="text-[11px] text-vellum/65">
-                Unlock Library &amp; Vaults immediately for research/testing
-              </div>
+          <div className="mt-4 rounded-xl border border-brass/30 bg-void/80 p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-parchment">Initiation Seals Unbound</span>
+              <span className="font-mono font-bold text-gold">{solvedCount} / 33</span>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                soundEngine.playClick();
-                onToggleSandbox();
-              }}
-              className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-                archivistSandbox
-                  ? 'bg-aether text-obsidian'
-                  : 'border border-brass/40 text-vellum'
-              }`}
-            >
-              {archivistSandbox ? 'ON' : 'OFF'}
-            </button>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-obsidian">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-brass to-gold transition-all"
+                style={{ width: `${Math.min(100, (solvedCount / 33) * 100)}%` }}
+              />
+            </div>
+            <p className="mt-2 text-[11px] text-vellum/65">
+              {libraryUnlocked
+                ? 'All 33 Trials complete — the Grand Library & Vaults are unsealed.'
+                : 'Complete all 33 Initiation Trials to unlock the Grand Library, Vaults, Atlas, and Grimoire.'}
+            </p>
           </div>
 
           <button

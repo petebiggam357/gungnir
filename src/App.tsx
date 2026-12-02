@@ -40,7 +40,7 @@ export const App: React.FC = () => {
     }
   }, [state, loaded]);
 
-  const libraryUnlocked = state.solvedPuzzles.length >= 33 || state.archivistSandbox;
+  const libraryUnlocked = state.solvedPuzzles.length >= 33;
   const secretKeys = state.secretKeys || [];
   const councilAccessible = state.councilUnlocked || secretKeys.length >= 3;
 
@@ -229,12 +229,8 @@ export const App: React.FC = () => {
         councilAccessible={councilAccessible}
         councilUnlocked={state.councilUnlocked}
         solvedCount={state.solvedPuzzles.length}
-        archivistSandbox={state.archivistSandbox}
         soundMuted={state.soundMuted}
         onNavigate={(v) => setView(v)}
-        onToggleSandbox={() =>
-          setState((prev) => ({ ...prev, archivistSandbox: !prev.archivistSandbox }))
-        }
         onToggleMute={() =>
           setState((prev) => {
             const next = !prev.soundMuted;
