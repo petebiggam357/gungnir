@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1200 320">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07080b" />
+      <stop offset="50%" stop-color="#0f131d" />
+      <stop offset="100%" stop-color="#090b10" />
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="25%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e8c476" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#07080b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="aetherGlow" cx="80%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#58b4d1" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#07080b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bgGrad)" />
+  <rect width="1200" height="320" rx="20" fill="url(#goldGlow)" />
+  <rect width="1200" height="320" rx="20" fill="url(#aetherGlow)" />
+  <rect x="2" y="2" width="1196" height="316" rx="19" fill="none" stroke="#c9a25e" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- 144x144 Rounded Emblem with Double-Headed Raven -->
+  <g transform="translate(64, 88)">
+    <rect width="144" height="144" rx="28" fill="#0b0c10" stroke="#c9a25e" stroke-width="2.5" />
+    <g transform="translate(12, 12) scale(0.6)">
+      <path d="M 100 18 L 52 142 M 100 18 L 148 142" stroke="#c9a25e" stroke-width="2.5" stroke-opacity="0.6" fill="none" />
+      <path d="M 60 128 L 100 168 L 140 128" stroke="#c9a25e" stroke-width="2.5" stroke-opacity="0.7" fill="none" />
+      <path d="M 100 92 C 74 72, 34 56, 16 64 C 24 78, 32 84, 42 88 C 28 92, 22 96, 18 104 C 34 106, 48 104, 60 102 C 44 110, 36 116, 30 124 C 52 122, 74 114, 92 108 Z" fill="#181c26" stroke="#e8c476" stroke-width="2" />
+      <path d="M 100 92 C 126 72, 166 56, 184 64 C 176 78, 168 84, 158 88 C 172 92, 178 96, 182 104 C 166 106, 152 104, 140 102 C 156 110, 164 116, 170 124 C 148 122, 126 114, 108 108 Z" fill="#181c26" stroke="#e8c476" stroke-width="2" />
+      <path d="M 92 78 C 84 62, 76 52, 64 48 C 52 46, 42 50, 34 56 C 42 58, 50 58, 56 60 C 50 64, 54 70, 62 70 C 70 72, 76 78, 82 86 Z" fill="#181c26" stroke="#e8c476" stroke-width="2" />
+      <path d="M 108 78 C 116 62, 124 52, 136 48 C 148 46, 158 50, 166 56 C 158 58, 150 58, 144 60 C 150 64, 146 70, 138 70 C 130 72, 124 78, 118 86 Z" fill="#181c26" stroke="#e8c476" stroke-width="2" />
+      <line x1="100" y1="32" x2="100" y2="178" stroke="#e8c476" stroke-width="3" stroke-linecap="round" />
+      <circle cx="100" cy="98" r="10" fill="#58b4d1" stroke="#e8c476" stroke-width="2" />
+    </g>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="242" y="132" fill="#e8c476" font-family="Georgia, serif" font-size="56" font-weight="bold" letter-spacing="6">
+    GUNGNIR
+  </text>
+  <text x="244" y="170" fill="#e4d5b7" font-family="Georgia, serif" font-size="22" opacity="0.9">
+    The Arcane Observatory &amp; Ancient Mystery School Library
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(244, 198)">
+    <rect x="0" y="0" width="170" height="34" rx="17" fill="#131722" stroke="#c9a25e" stroke-opacity="0.5" />
+    <text x="85" y="22" text-anchor="middle" fill="#e8c476" font-family="monospace" font-size="13">33 Codex Puzzles</text>
+
+    <rect x="184" y="0" width="186" height="34" rx="17" fill="#131722" stroke="#58b4d1" stroke-opacity="0.5" />
+    <text x="277" y="22" text-anchor="middle" fill="#58b4d1" font-family="monospace" font-size="13">12 Mystery Vaults</text>
+
+    <rect x="384" y="0" width="196" height="34" rx="17" fill="#131722" stroke="#c9a25e" stroke-opacity="0.5" />
+    <text x="482" y="22" text-anchor="middle" fill="#e8c476" font-family="monospace" font-size="13">Council of Godheads</text>
+
+    <rect x="594" y="0" width="206" height="34" rx="17" fill="#131722" stroke="#58b4d1" stroke-opacity="0.5" />
+    <text x="697" y="22" text-anchor="middle" fill="#58b4d1" font-family="monospace" font-size="13">.exe • .dmg • .AppImage</text>
+  </g>
+</svg>

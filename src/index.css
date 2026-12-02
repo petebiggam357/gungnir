@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #07080b;
+    color: #f3ead3;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+}
+
+/* Custom arcane scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(11, 12, 16, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 94, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 196, 118, 0.65);
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reverseSpin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 8px rgba(232, 196, 118, 0.35));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px rgba(232, 196, 118, 0.75));
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 90s linear infinite;
+}
+
+.animate-reverse-spin {
+  animation: reverseSpin 60s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.6s ease-in-out infinite;
+}
+
+/* Realistic 3D Book Page-Turn Mechanics */
+.book-stage {
+  perspective: 2400px;
+}
+
+.book-leaf {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.book-leaf-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-leaf-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes pageFlipForward {
+  0% {
+    transform: rotateY(0deg);
+  }
+  45% {
+    transform: rotateY(-88deg) skewY(-1.2deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes pageFlipBackward {
+  0% {
+    transform: rotateY(-180deg);
+  }
+  55% {
+    transform: rotateY(-92deg) skewY(1.2deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+.animate-page-next {
+  animation: pageFlipForward 0.78s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.animate-page-prev {
+  animation: pageFlipBackward 0.78s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+/* Realistic Stacked Gilded Paper Block Edges */
+.page-stack-left {
+  background: repeating-linear-gradient(
+    90deg,
+    #d5c39c 0px,
+    #efe3c6 1.5px,
+    #b8a276 2.5px,
+    #e7d7b3 4px
+  );
+  box-shadow: inset -3px 0 6px rgba(35, 20, 8, 0.45);
+}
+
+.page-stack-right {
+  background: repeating-linear-gradient(
+    90deg,
+    #e7d7b3 0px,
+    #b8a276 1.5px,
+    #efe3c6 2.5px,
+    #d5c39c 4px
+  );
+  box-shadow: inset 3px 0 6px rgba(35, 20, 8, 0.45);
+}
+
+/* Realistic 3D Cylindrical Spine Lighting Overlay */
+.spine-cylinder-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(255, 235, 190, 0.14) 22%,
+    rgba(255, 245, 220, 0.06) 48%,
+    rgba(0, 0, 0, 0.32) 78%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
