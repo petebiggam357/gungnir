@@ -1,5 +1,6 @@
 import { LibraryWingId, PublicDomainBook } from '../../types/gungnir';
 import { EXPANDED_PUBLIC_DOMAIN_BOOKS } from './expandedBooks';
+import { GRAND_EXPANSION_BOOKS } from './grandExpansionBooks';
 
 export const LIBRARY_WINGS: {
   id: LibraryWingId;
@@ -483,5 +484,6 @@ export const CORE_PUBLIC_DOMAIN_BOOKS: PublicDomainBook[] = [
 
 export const PUBLIC_DOMAIN_BOOKS: PublicDomainBook[] = [
   ...CORE_PUBLIC_DOMAIN_BOOKS,
-  ...EXPANDED_PUBLIC_DOMAIN_BOOKS
+  ...EXPANDED_PUBLIC_DOMAIN_BOOKS,
+  ...GRAND_EXPANSION_BOOKS
 ];

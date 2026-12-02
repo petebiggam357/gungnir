@@ -48,7 +48,7 @@ describe('Gungnir 33-Puzzle Initiation Suite', () => {
 describe('Gungnir Public-Domain Library & Mystery Vaults', () => {
   it('verifies all books have public-domain attribution and readable chapters', () => {
     const wingIds = new Set(LIBRARY_WINGS.map((w) => w.id));
-    expect(PUBLIC_DOMAIN_BOOKS.length).toBeGreaterThanOrEqual(32);
+    expect(PUBLIC_DOMAIN_BOOKS.length).toBeGreaterThanOrEqual(90);
     for (const book of PUBLIC_DOMAIN_BOOKS) {
       expect(wingIds.has(book.wing)).toBe(true);
       expect(book.publicDomainBasis.toLowerCase()).toContain('public domain');

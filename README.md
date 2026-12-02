@@ -11,7 +11,7 @@
 
 <p align="center">
   <strong>An open-source, interactive 3D Arcane Observatory &amp; Ancient Mystery School Library</strong><br/>
-  33 Animated Codex Trials • 3D Walkable Library &amp; Celestial Dome • 12 Mystery School Vaults • 43 Public-Domain Tomes
+  33 Animated Codex Trials • 3D Walkable Library &amp; Celestial Dome • 12 Mystery School Vaults • 91 Public-Domain Tomes
 </p>
 
 ---
@@ -29,7 +29,7 @@ Before entering the Grand Virtual Library, the seeker must unbind **33 interacti
 | Module | Description |
 | :--- | :--- |
 | **33-Puzzle Initiation Gate** | 3 Trials of 11 Chambers (*Earth & Stone*, *Fire & Mercury*, *Aether & Starlight*) using 8 animated interactive mechanics: Cipher Wheels, Magic Squares, Alchemical Crucibles, Sigil Tracing, Pythagorean Monochord Strings, Star Astrolabes, Palimpsest Prism Reveals, and Chronos Locks. |
-| **Interactive Grand Library** | **Real-time 3D walkable WebGL library (`Three.js`)**: explore with **Arrow Keys / WASD** & mouse look down a candlelit grand nave, browse 6 mahogany wings with brass section plaques, inspect realistic 3D titled leather books on shelves, pan upward to discover hidden stars in the painted celestial ceiling dome, and read **43 offline public-domain volumes (30+ full unabridged texts, 15,000+ pages)** on a **180° 3D Page-Turning Reading Lectern** with **Full-Text Concordance** & **Side-by-Side Comparative Reader**. |
+| **Interactive Grand Library** | **Real-time 3D walkable WebGL library (`Three.js`)**: explore with **Arrow Keys / WASD** & mouse look down a candlelit grand nave, browse 6 mahogany wings with brass section plaques, inspect realistic 3D titled leather books on shelves, pan upward to discover hidden stars in the painted celestial ceiling dome, and read **91 offline public-domain volumes (78+ full unabridged texts, 38,000+ pages)** on a **180° 3D Page-Turning Reading Lectern** with **Full-Text Concordance** & **Side-by-Side Comparative Reader**. |
 | **Mystery School Vaults** | Source-cited, non-dogmatic knowledge vaults for 12 traditions (*Eleusinian, Hermetic, Norse Seiðr, Pythagorean, Kabbalistic, Mithraic, Gnostic, Neoplatonic, Vedic, Daoist, Rosicrucian, Orphic*) with historical witness accounts and *Materia & Sacra*. |
 | **Syncretism Constellation** | Interactive celestial graph mapping cross-cultural transmission between schools, texts, and symbols. |
 | **3D Sacred Atlas Globe** | **3D antique library globe** mounted in a burnished gold meridian ring and carved mahogany pedestal—spin freely and scrub `1600 BCE – 1700 CE` to click 3D heraldic flag pins showing region, era, and key historical figures. |

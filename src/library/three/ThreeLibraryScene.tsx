@@ -475,20 +475,20 @@ export const ThreeLibraryScene: React.FC<Props> = ({
       scene.add(plaque);
       disposables.push(plaqueTex, plaqueMat, plaqueGeo);
 
-      // Populate Shelves: Eye-Level Readable Books + Antique Fillers
+      // Populate Shelves: 3 Accessible Tiers of Readable Titled Books + Antique Fillers Above
       let bookCursor = 0;
       shelfYs.forEach((sy, tierIdx) => {
-        const isReadableTier = tierIdx === 1 || tierIdx === 2;
-        const slots = 16;
-        const startZ = z - 2.65;
-        const stepZ = 5.3 / slots;
+        const isReadableTier = tierIdx === 1 || tierIdx === 2 || tierIdx === 3;
+        const slots = 18;
+        const startZ = z - 2.75;
+        const stepZ = 5.5 / slots;
 
         for (let s = 0; s < slots; s++) {
           const bz = startZ + s * stepZ + stepZ * 0.5;
           const placeReadable =
             isReadableTier &&
-            s >= 2 &&
-            s % 2 === 0 &&
+            s >= 1 &&
+            s <= 16 &&
             bookCursor < wingBooks.length;
 
           if (placeReadable) {
