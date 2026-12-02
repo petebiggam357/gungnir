@@ -71,3 +71,11 @@ npm run electron:build:linux
 ## Public Domain & Open Source
 
 All bundled texts and external Project Gutenberg / Internet Archive links are verified **public domain** works (published prior to 1928 or dedicated to the public domain). See [NOTICE.md](NOTICE.md) for full provenance and [LICENSE](LICENSE) for the MIT License.
+
+---
+
+## Support the Project
+
+**Gungnir** is free and open source. If you enjoy exploring the library and want to support ongoing development, voluntary donations are welcome via **XRP (XRPL)**:
+
+- **XRP Wallet**: `rNTfyfJaYFbcqSwTKxNwTC322zFziC5LiE`
