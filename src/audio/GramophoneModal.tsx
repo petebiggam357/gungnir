@@ -153,20 +153,23 @@ export const GramophoneModal: React.FC<Props> = ({
                     }deg)`
                   }}
                 >
-                  {/* Glossy 78RPM Disc peeking out right side of held sleeve */}
+                  {/* Glossy 78RPM Disc sandwiched INSIDE the sleeve (peeks out open edge on both front & back) */}
                   <div
                     className="pointer-events-none absolute -right-10 top-4 h-64 w-64 rounded-full border border-white/15 shadow-2xl"
                     style={{
                       background:
                         'repeating-radial-gradient(circle, #0d0d10 0px, #19191f 2px, #09090c 4px)',
-                      transform: 'translateZ(-6px)'
+                      transform: 'translateZ(0px)'
                     }}
                   />
 
-                  {/* Front Cover */}
+                  {/* Front Cover (outer +Z face of jacket) */}
                   <div
                     className="book-leaf-face absolute inset-0 flex flex-col items-center justify-between rounded-md border-2 border-[#d4af5e] p-5 text-center shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
-                    style={{ backgroundColor: heldTrack.sleeveColor }}
+                    style={{
+                      backgroundColor: heldTrack.sleeveColor,
+                      transform: 'translateZ(4px)'
+                    }}
                   >
                     <div className="text-[9px] font-bold uppercase tracking-[0.28em] text-gold/85">
                       Gungnir Phonograph Archive
@@ -185,9 +188,10 @@ export const GramophoneModal: React.FC<Props> = ({
                     </div>
                   </div>
 
-                  {/* Back Cover (Liner Notes & Archival License) */}
+                  {/* Back Cover (outer -Z face of jacket — Liner Notes & Archival License) */}
                   <div
-                    className="book-leaf-face book-leaf-back absolute inset-0 flex flex-col justify-between rounded-md border-2 border-[#c9a25e] bg-[#e6d5b2] p-5 text-left text-[#23180c] shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
+                    className="book-leaf-face absolute inset-0 flex flex-col justify-between rounded-md border-2 border-[#c9a25e] bg-[#e6d5b2] p-5 text-left text-[#23180c] shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
+                    style={{ transform: 'rotateY(180deg) translateZ(4px)' }}
                   >
                     <div>
                       <div className="border-b border-[#8c6d46]/50 pb-1 text-[9px] font-bold uppercase tracking-[0.24em] text-[#5a3e1b]">
