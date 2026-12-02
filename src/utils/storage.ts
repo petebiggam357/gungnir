@@ -12,6 +12,8 @@ export const DEFAULT_STATE: GungnirState = {
   cachedBooks: {},
   secretKeys: [],
   councilUnlocked: false,
+  completedLatinLessons: [],
+  discoveredLatinSecrets: [],
   grimoireNotes: [
     {
       id: 'init-note-1',

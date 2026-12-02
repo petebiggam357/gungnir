@@ -2,6 +2,7 @@ export type AppView =
   | 'sanctum'
   | 'puzzle'
   | 'library'
+  | 'latin'
   | 'vaults'
   | 'constellation'
   | 'atlas'
@@ -88,6 +89,8 @@ export interface GungnirState {
   grimoireNotes: GrimoireNote[];
   secretKeys: string[];
   councilUnlocked: boolean;
+  completedLatinLessons: string[];
+  discoveredLatinSecrets: string[];
 }
 
 export type LibraryWingId =

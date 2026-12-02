@@ -511,3 +511,153 @@ export function createRecordSleeveTexture(
 
   return tex;
 }
+
+/**
+ * Generates a high-resolution carved translucent emerald stone texture for the
+ * 3D Emerald Tablet of Thoth-Hermes replica mounted on the Hermetic bookshelf.
+ */
+export function createEmeraldTabletTexture(): THREE.CanvasTexture {
+  const w = 512;
+  const h = 768;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  // Rich emerald-malachite mineral crystal gradient
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, '#043828');
+  grad.addColorStop(0.28, '#0c6b4b');
+  grad.addColorStop(0.55, '#074f38');
+  grad.addColorStop(0.82, '#0e7d57');
+  grad.addColorStop(1, '#032b1e');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Mineral crystalline veining & subtle jade facets
+  ctx.strokeStyle = 'rgba(110, 231, 183, 0.14)';
+  ctx.lineWidth = 2.2;
+  for (let i = 0; i < 24; i++) {
+    ctx.beginPath();
+    const sx = (i * 47) % w;
+    ctx.moveTo(sx, 0);
+    ctx.bezierCurveTo(sx + 60, h * 0.33, sx - 55, h * 0.66, (sx + 40) % w, h);
+    ctx.stroke();
+  }
+
+  // Beveled stone edge highlight & shadow
+  ctx.strokeStyle = 'rgba(167, 243, 208, 0.45)';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(8, 8, w - 16, h - 16);
+
+  // Engraved Gold-Leaf Hermetic Double Border
+  ctx.strokeStyle = '#e8c476';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(26, 26, w - 52, h - 52);
+  ctx.strokeStyle = 'rgba(232, 196, 118, 0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(36, 36, w - 72, h - 72);
+
+  // Top Hermetic Sun/Moon/Star Crest
+  ctx.strokeStyle = '#f5dfa0';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.arc(w / 2, 92, 26, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(w / 2, 62);
+  ctx.lineTo(w / 2 + 24, 108);
+  ctx.lineTo(w / 2 - 24, 108);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Carved Gold-Inlaid Title & Latin Tabula Smaragdina Verses
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#f5dfa0';
+  ctx.font = 'bold 28px Georgia, serif';
+  ctx.fillText('TABVLA SMARAGDINA', w / 2, 162);
+
+  ctx.fillStyle = '#a7f3d0';
+  ctx.font = 'italic 16px Georgia, serif';
+  ctx.fillText('HERMES TRISMEGISTVS • THOTH', w / 2, 192);
+
+  // Horizontal divider
+  ctx.strokeStyle = 'rgba(245, 223, 160, 0.65)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(76, 212);
+  ctx.lineTo(w - 76, 212);
+  ctx.stroke();
+
+  const lines = [
+    'VERVM, SINE MENDACIO,',
+    'CERTVM ET VERISSIMVM.',
+    '',
+    'QVOD EST INFERIVS EST SICVT',
+    'QVOD EST SVPERIVS,',
+    'ET QVOD EST SVPERIVS EST SICVT',
+    'QVOD EST INFERIVS,',
+    'AD PERPETRANDA MIRACVLA',
+    'REI VNIVS.',
+    '',
+    'PATER EIVS EST SOL,',
+    'MATER EIVS LVNA;',
+    'PORTAVIT ILLVD VENTVS.',
+    '',
+    'ASCENDIT A TERRA IN CAELVM,',
+    'ITERVMQVE DESCENDIT',
+    'IN TERRAM.',
+    '',
+    'SIC MVNDVS CREATVS EST.'
+  ];
+
+  ctx.fillStyle = '#f2d896';
+  ctx.font = 'bold 17px Georgia, serif';
+  lines.forEach((line, idx) => {
+    ctx.fillText(line, w / 2, 250 + idx * 23);
+  });
+
+  // Bottom Alchemical Glyphs
+  ctx.fillStyle = '#6ee7b7';
+  ctx.font = 'bold 20px Georgia, serif';
+  ctx.fillText('☉   ☽   ☿', w / 2, h - 54);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Generates an understated dark-bronze carved Latin epigraph plaque texture
+ * for the hidden Latin inscriptions concealed around the 3D Grand Library.
+ */
+export function createLatinInscriptionPlaqueTexture(latinText: string): THREE.CanvasTexture {
+  const w = 512;
+  const h = 144;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#18130e';
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle carved bronze border
+  ctx.strokeStyle = 'rgba(201, 162, 94, 0.55)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(8, 8, w - 16, h - 16);
+
+  ctx.fillStyle = '#d9b56e';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = 'bold 24px Georgia, serif';
+  ctx.fillText(latinText, w / 2, h / 2 - 4);
+
+  ctx.fillStyle = 'rgba(201, 162, 94, 0.5)';
+  ctx.font = 'italic 12px Georgia, serif';
+  ctx.fillText('✦  INSCRIPTIO OCCULTA  ✦', w / 2, h - 24);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}

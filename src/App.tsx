@@ -14,6 +14,7 @@ import { SacredAtlas } from './atlas/SacredAtlas';
 import { SymbolLexicon } from './lexicon/SymbolLexicon';
 import { SeekerGrimoire } from './grimoire/SeekerGrimoire';
 import { CouncilOfGodheads } from './council/CouncilOfGodheads';
+import { LatinAcademy } from './latin/LatinAcademy';
 
 export const App: React.FC = () => {
   const [state, setState] = useState<GungnirState>(DEFAULT_STATE);
@@ -109,6 +110,22 @@ export const App: React.FC = () => {
     });
   };
 
+  const handleDiscoverLatinSecret = (secretId: string) => {
+    setState((prev) => {
+      const existing = prev.discoveredLatinSecrets || [];
+      if (existing.includes(secretId)) return prev;
+      return { ...prev, discoveredLatinSecrets: [...existing, secretId] };
+    });
+  };
+
+  const handleCompleteLatinLesson = (lessonId: string) => {
+    setState((prev) => {
+      const existing = prev.completedLatinLessons || [];
+      if (existing.includes(lessonId)) return prev;
+      return { ...prev, completedLatinLessons: [...existing, lessonId] };
+    });
+  };
+
   const handleSelectVaultFromMap = (vaultId: string) => {
     setSelectedVaultId(vaultId);
     setView('vaults');
@@ -150,7 +167,20 @@ export const App: React.FC = () => {
           bookmarks={state.bookmarks}
           hasMosaicKey={secretKeys.includes('mosaic_pillar')}
           onDiscoverMosaicKey={() => grantSecretKey('mosaic_pillar')}
+          discoveredLatinSecrets={state.discoveredLatinSecrets || []}
+          onDiscoverLatinSecret={handleDiscoverLatinSecret}
           onPinToGrimoire={handlePinToGrimoire}
+          onOpenLatinCourse={() => setView('latin')}
+        />
+      )}
+
+      {view === 'latin' && (
+        <LatinAcademy
+          completedLessons={state.completedLatinLessons || []}
+          discoveredLatinSecrets={state.discoveredLatinSecrets || []}
+          onCompleteLesson={handleCompleteLatinLesson}
+          onPinToGrimoire={handlePinToGrimoire}
+          onEnterLibrary={libraryUnlocked ? () => setView('library') : undefined}
         />
       )}
 

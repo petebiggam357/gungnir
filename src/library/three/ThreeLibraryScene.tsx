@@ -10,11 +10,16 @@ import { soundEngine } from '../../audio/SoundEngine';
 import { CLASSICAL_PLAYLIST, ClassicalTrack, classicalPlayer } from '../../audio/ClassicalPlayer';
 import { COMPOSER_PORTRAITS } from '../../audio/ComposerEtching';
 import { GramophoneModal } from '../../audio/GramophoneModal';
+import { EmeraldTabletModal } from '../EmeraldTabletModal';
+import { HIDDEN_LATIN_SECRETS, HiddenLatinSecret } from '../../latin/hiddenLatinSecrets';
+import { HiddenLatinModal } from '../../latin/HiddenLatinModal';
 import {
   createBookSpineTexture,
   createDustMoteTexture,
+  createEmeraldTabletTexture,
   createFillerBookTexture,
   createFlutedMarbleTexture,
+  createLatinInscriptionPlaqueTexture,
   createMahoganyWoodTexture,
   createMosaicFloorTexture,
   createPillarEmblemTexture,
@@ -26,7 +31,10 @@ interface Props {
   onOpenBook: (book: PublicDomainBook, initialChapterIndex?: number) => void;
   hasMosaicKey: boolean;
   onDiscoverMosaicKey: () => void;
+  discoveredLatinSecrets: string[];
+  onDiscoverLatinSecret: (secretId: string) => void;
   onPinToGrimoire: (title: string, excerpt: string, sourceId: string) => void;
+  onOpenLatinCourse: () => void;
 }
 
 interface BookMeshRecord {
@@ -46,13 +54,20 @@ export const ThreeLibraryScene: React.FC<Props> = ({
   onOpenBook,
   hasMosaicKey,
   onDiscoverMosaicKey,
-  onPinToGrimoire
+  discoveredLatinSecrets,
+  onDiscoverLatinSecret,
+  onPinToGrimoire,
+  onOpenLatinCourse
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [hoveredBook, setHoveredBook] = useState<PublicDomainBook | null>(null);
   const [hoveredStar, setHoveredStar] = useState<ConstellationLore | null>(null);
   const [hoveredKeystone, setHoveredKeystone] = useState(false);
   const [hoveredGramophone, setHoveredGramophone] = useState(false);
+  const [hoveredEmeraldTablet, setHoveredEmeraldTablet] = useState(false);
+  const [showEmeraldTablet, setShowEmeraldTablet] = useState(false);
+  const [hoveredLatinSecret, setHoveredLatinSecret] = useState<HiddenLatinSecret | null>(null);
+  const [activeLatinSecret, setActiveLatinSecret] = useState<HiddenLatinSecret | null>(null);
   const [hoveredRecordTrack, setHoveredRecordTrack] = useState<ClassicalTrack | null>(null);
   const [inspectedRecordTrack, setInspectedRecordTrack] = useState<ClassicalTrack | null>(null);
   const [showGramophone, setShowGramophone] = useState(false);
@@ -484,6 +499,11 @@ export const ThreeLibraryScene: React.FC<Props> = ({
         const stepZ = 5.5 / slots;
 
         for (let s = 0; s < slots; s++) {
+          // Leave a centered 2-slot display niche on the Hermetic wing eye-level shelf for the Emerald Tablet Replica
+          if (wing.id === 'hermetic' && tierIdx === 2 && (s === 8 || s === 9)) {
+            continue;
+          }
+
           const bz = startZ + s * stepZ + stepZ * 0.5;
           const placeReadable =
             isReadableTier &&
@@ -541,6 +561,79 @@ export const ThreeLibraryScene: React.FC<Props> = ({
           }
         }
       });
+    });
+
+    // 6a. Physical 3D Emerald Tablet of Thoth-Hermes Replica on the Hermetic Bookshelf
+    const emeraldTabletGroup = new THREE.Group();
+    const emeraldBaseX = -5.42;
+    emeraldTabletGroup.position.set(emeraldBaseX, 2.25, -2.0);
+    // Slight museum-easel tilt facing the Grand Nave (+X)
+    emeraldTabletGroup.rotation.z = -0.14;
+
+    const emeraldFaceTex = createEmeraldTabletTexture();
+    const emeraldFaceMat = new THREE.MeshStandardMaterial({
+      map: emeraldFaceTex,
+      emissive: '#0c7a52',
+      emissiveIntensity: 0.34,
+      roughness: 0.18,
+      metalness: 0.25
+    });
+    const emeraldEdgeMat = new THREE.MeshStandardMaterial({
+      color: '#0d8a5e',
+      emissive: '#064e3b',
+      emissiveIntensity: 0.45,
+      roughness: 0.14,
+      metalness: 0.35
+    });
+    const emeraldSlabGeo = new THREE.BoxGeometry(0.055, 0.56, 0.4);
+    const emeraldSlabMesh = new THREE.Mesh(emeraldSlabGeo, [
+      emeraldFaceMat, // +X facing the nave
+      emeraldEdgeMat,
+      emeraldEdgeMat,
+      emeraldEdgeMat,
+      emeraldEdgeMat,
+      emeraldEdgeMat
+    ]);
+    emeraldTabletGroup.add(emeraldSlabMesh);
+
+    // Ornate Brass Easel Cradle resting on the mahogany shelf
+    const cradleBaseGeo = new THREE.BoxGeometry(0.16, 0.03, 0.44);
+    const cradleBase = new THREE.Mesh(cradleBaseGeo, brassMat);
+    cradleBase.position.set(0.02, -0.3, 0);
+    emeraldTabletGroup.add(cradleBase);
+
+    const emeraldGlow = new THREE.PointLight('#34d399', 2.4, 3.2);
+    emeraldGlow.position.set(0.32, 0.02, 0);
+    emeraldTabletGroup.add(emeraldGlow);
+
+    scene.add(emeraldTabletGroup);
+    disposables.push(emeraldFaceTex, emeraldFaceMat, emeraldEdgeMat, emeraldSlabGeo, cradleBaseGeo);
+
+    // 6a-2. Seven Hidden Carved Latin Inscription Plaques (Inscriptiones Occultae)
+    interface LatinPlaqueRecord {
+      mesh: THREE.Mesh;
+      mat: THREE.MeshStandardMaterial;
+      secret: HiddenLatinSecret;
+    }
+    const latinPlaqueRecords: LatinPlaqueRecord[] = [];
+    const latinPlaqueGeo = new THREE.BoxGeometry(0.92, 0.26, 0.035);
+    disposables.push(latinPlaqueGeo);
+
+    HIDDEN_LATIN_SECRETS.forEach((secret) => {
+      const pTex = createLatinInscriptionPlaqueTexture(secret.latin);
+      const pMat = new THREE.MeshStandardMaterial({
+        map: pTex,
+        emissive: '#c9a25e',
+        emissiveIntensity: 0.08,
+        roughness: 0.42,
+        metalness: 0.55
+      });
+      const pMesh = new THREE.Mesh(latinPlaqueGeo, pMat);
+      pMesh.position.set(secret.position[0], secret.position[1], secret.position[2]);
+      pMesh.rotation.y = secret.rotationY;
+      scene.add(pMesh);
+      disposables.push(pTex, pMat);
+      latinPlaqueRecords.push({ mesh: pMesh, mat: pMat, secret });
     });
 
     // End Walls (North & South Sanctuary Arches)
@@ -884,6 +977,8 @@ export const ThreeLibraryScene: React.FC<Props> = ({
     let hoveredBookRec: BookMeshRecord | null = null;
     let hoveredStarRec: StarNodeRecord | null = null;
     let hoveredSleeveRec: RecordSleeveRecord | null = null;
+    let hoveredLatinRec: LatinPlaqueRecord | null = null;
+    let isEmeraldHit = false;
     let isKeystoneHit = false;
     let isGramophoneHit = false;
 
@@ -891,6 +986,7 @@ export const ThreeLibraryScene: React.FC<Props> = ({
     const bookMeshes = bookRecords.map((r) => r.mesh);
     const starMeshes = starNodes.map((s) => s.mesh);
     const sleeveMeshes = recordSleeveRecords.map((r) => r.mesh);
+    const latinMeshes = latinPlaqueRecords.map((r) => r.mesh);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
@@ -936,6 +1032,16 @@ export const ThreeLibraryScene: React.FC<Props> = ({
 
     const onClick = () => {
       if (dragMoved) return;
+      if (isEmeraldHit) {
+        soundEngine.playSolveChord();
+        setShowEmeraldTablet(true);
+        return;
+      }
+      if (hoveredLatinRec) {
+        soundEngine.playPageTurn();
+        setActiveLatinSecret(hoveredLatinRec.secret);
+        return;
+      }
       if (hoveredBookRec) {
         soundEngine.playPageTurn();
         callbacksRef.current.onOpenBook(hoveredBookRec.book, 0);
@@ -1152,8 +1258,44 @@ export const ThreeLibraryScene: React.FC<Props> = ({
         setHoveredGramophone(hitGram);
       }
 
+      // Raycast 3D Emerald Tablet of Thoth Replica on the Hermetic Bookshelf
+      const emeraldHits = raycaster.intersectObject(emeraldSlabMesh, false);
+      const hitEmerald = emeraldHits.length > 0 && emeraldHits[0].distance < 7.5;
+      if (hitEmerald !== isEmeraldHit) {
+        isEmeraldHit = hitEmerald;
+        setHoveredEmeraldTablet(hitEmerald);
+        if (hitEmerald) soundEngine.playClick();
+      }
+      const targetEmeraldX = isEmeraldHit ? emeraldBaseX + 0.18 : emeraldBaseX;
+      emeraldTabletGroup.position.x += (targetEmeraldX - emeraldTabletGroup.position.x) * 0.16;
+      emeraldGlow.intensity = isEmeraldHit
+        ? 4.2
+        : 2.2 + Math.sin(clock * 2.2) * 0.45;
+
+      // Raycast Hidden Carved Latin Inscription Plaques
+      const latinHits = raycaster.intersectObjects(latinMeshes, false);
+      const nextLatin =
+        latinHits.length > 0 && latinHits[0].distance < 7.0
+          ? latinPlaqueRecords.find((r) => r.mesh === latinHits[0].object) || null
+          : null;
+      if (nextLatin !== hoveredLatinRec) {
+        hoveredLatinRec = nextLatin;
+        setHoveredLatinSecret(nextLatin ? nextLatin.secret : null);
+        if (nextLatin) soundEngine.playClick();
+      }
+      for (const lrec of latinPlaqueRecords) {
+        const targetGlow = lrec === hoveredLatinRec ? 0.58 : 0.08;
+        lrec.mat.emissiveIntensity += (targetGlow - lrec.mat.emissiveIntensity) * 0.15;
+      }
+
       renderer.domElement.style.cursor =
-        hoveredBookRec || hoveredStarRec || hoveredSleeveRec || isKeystoneHit || isGramophoneHit
+        hoveredBookRec ||
+        hoveredStarRec ||
+        hoveredSleeveRec ||
+        hoveredLatinRec ||
+        isEmeraldHit ||
+        isKeystoneHit ||
+        isGramophoneHit
           ? 'pointer'
           : isDragging
           ? 'grabbing'
@@ -1223,8 +1365,40 @@ export const ThreeLibraryScene: React.FC<Props> = ({
         {pointerLocked ? 'FPS Lock: ON' : 'Free Look'}
       </button>
 
+      {/* Hovered 3D Emerald Tablet of Thoth Replica Tooltip */}
+      {hoveredEmeraldTablet && (
+        <div className="pointer-events-none absolute bottom-24 left-1/2 z-20 -translate-x-1/2 rounded-xl border border-emerald-400/75 bg-[#041f16]/95 px-6 py-3 text-center shadow-[0_12px_45px_rgba(16,185,129,0.35)] backdrop-blur-md">
+          <div className="text-[10px] font-bold uppercase tracking-[0.24em] text-emerald-300">
+            Carved Emerald Relic Replica • Click to Lift &amp; Inspect
+          </div>
+          <div className="mt-0.5 font-serif text-lg font-bold text-gold">
+            Tabula Smaragdina — The Emerald Tablet of Thoth
+          </div>
+          <div className="text-xs italic text-emerald-100/80">
+            Latin Obverse, Reverse Hermetic Seal &amp; Isaac Newton’s 1680 Translation
+          </div>
+        </div>
+      )}
+
+      {/* Hovered Hidden Latin Inscription Plaque Tooltip */}
+      {hoveredLatinSecret && !hoveredEmeraldTablet && (
+        <div className="pointer-events-none absolute bottom-24 left-1/2 z-20 -translate-x-1/2 rounded-xl border border-gold/65 bg-obsidian/92 px-5 py-2.5 text-center shadow-[0_0_30px_rgba(232,196,118,0.3)] backdrop-blur-md">
+          <div className="text-[10px] font-bold uppercase tracking-[0.24em] text-aether">
+            ✦ Hidden Latin Epigraph • Click to Translate &amp; Archive
+          </div>
+          <div className="mt-0.5 font-serif text-base font-bold tracking-wider text-gold">
+            {hoveredLatinSecret.latin}
+          </div>
+          <div className="text-[11px] text-vellum/75">
+            {discoveredLatinSecrets.includes(hoveredLatinSecret.id)
+              ? `Decoded: “${hoveredLatinSecret.translation}”`
+              : hoveredLatinSecret.locationName}
+          </div>
+        </div>
+      )}
+
       {/* Hovered 3D Book Floating Inspection Strip */}
-      {hoveredBook && (
+      {hoveredBook && !hoveredEmeraldTablet && !hoveredLatinSecret && (
         <div className="pointer-events-none absolute bottom-24 left-1/2 z-20 -translate-x-1/2 rounded-xl border border-gold/55 bg-obsidian/92 px-6 py-3 text-center shadow-[0_12px_40px_rgba(0,0,0,0.9)] backdrop-blur-md">
           <div className="text-[10px] uppercase tracking-[0.22em] text-aether">
             {hoveredBook.tradition} • Click to Lift onto Lectern
@@ -1294,6 +1468,27 @@ export const ThreeLibraryScene: React.FC<Props> = ({
           onTrackStateChange={(playing, title) =>
             setNowPlayingTitle(playing ? title : null)
           }
+        />
+      )}
+
+      {/* Carved 3D Emerald Tablet of Thoth Replica Modal */}
+      {showEmeraldTablet && (
+        <EmeraldTabletModal
+          onClose={() => setShowEmeraldTablet(false)}
+          onPinToGrimoire={onPinToGrimoire}
+          onOpenLatinCourse={onOpenLatinCourse}
+        />
+      )}
+
+      {/* Hidden Latin Inscription Decoder Modal */}
+      {activeLatinSecret && (
+        <HiddenLatinModal
+          secret={activeLatinSecret}
+          alreadyDiscovered={discoveredLatinSecrets.includes(activeLatinSecret.id)}
+          onDecoded={onDiscoverLatinSecret}
+          onClose={() => setActiveLatinSecret(null)}
+          onPinToGrimoire={onPinToGrimoire}
+          onOpenLatinCourse={onOpenLatinCourse}
         />
       )}
 

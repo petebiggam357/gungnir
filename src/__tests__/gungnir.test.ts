@@ -6,6 +6,9 @@ import { retrieveCorpusPassages } from '../council/ragEngine';
 import { searchConcordance } from '../library/concordance';
 import { CELESTIAL_CONSTELLATIONS } from '../library/data/constellations';
 import { CLASSICAL_PLAYLIST } from '../audio/ClassicalPlayer';
+import { LATIN_LESSONS, LATIN_MODULES, LATIN_VOCABULARY } from '../latin/latinCurriculum';
+import { HIDDEN_LATIN_SECRETS } from '../latin/hiddenLatinSecrets';
+import { EMERALD_TABLET_VERSES } from '../library/EmeraldTabletModal';
 
 describe('Gungnir 33-Puzzle Initiation Suite', () => {
   it('contains exactly 33 sequential puzzles (1..33)', () => {
@@ -100,5 +103,24 @@ describe('Gungnir Public-Domain Library & Mystery Vaults', () => {
       expect(track.audioUrl).toBeTruthy();
       expect(track.license.length).toBeGreaterThan(4);
     }
+  });
+
+  it('verifies the Schola Latina curriculum, hidden Latin inscriptions, and Emerald Tablet replica', () => {
+    expect(LATIN_MODULES).toHaveLength(6);
+    expect(LATIN_LESSONS).toHaveLength(18);
+    expect(LATIN_VOCABULARY.length).toBeGreaterThanOrEqual(40);
+    for (const lesson of LATIN_LESSONS) {
+      expect(lesson.quiz.length).toBeGreaterThanOrEqual(2);
+      for (const q of lesson.quiz) {
+        expect(q.correctIndex).toBeGreaterThanOrEqual(0);
+        expect(q.correctIndex).toBeLessThan(q.options.length);
+      }
+    }
+    expect(HIDDEN_LATIN_SECRETS).toHaveLength(7);
+    for (const s of HIDDEN_LATIN_SECRETS) {
+      expect(s.words.length).toBeGreaterThanOrEqual(2);
+      expect(s.correctOptionIndex).toBeLessThan(s.quizOptions.length);
+    }
+    expect(EMERALD_TABLET_VERSES.length).toBeGreaterThanOrEqual(11);
   });
 });

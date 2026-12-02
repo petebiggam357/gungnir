@@ -10,14 +10,20 @@ interface Props {
   bookmarks: string[];
   hasMosaicKey: boolean;
   onDiscoverMosaicKey: () => void;
+  discoveredLatinSecrets: string[];
+  onDiscoverLatinSecret: (secretId: string) => void;
   onPinToGrimoire: (title: string, excerpt: string, sourceId: string) => void;
+  onOpenLatinCourse: () => void;
 }
 
 export const InteractiveLibrary: React.FC<Props> = ({
   onOpenBook,
   hasMosaicKey,
   onDiscoverMosaicKey,
-  onPinToGrimoire
+  discoveredLatinSecrets,
+  onDiscoverLatinSecret,
+  onPinToGrimoire,
+  onOpenLatinCourse
 }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -34,7 +40,10 @@ export const InteractiveLibrary: React.FC<Props> = ({
         onOpenBook={onOpenBook}
         hasMosaicKey={hasMosaicKey}
         onDiscoverMosaicKey={onDiscoverMosaicKey}
+        discoveredLatinSecrets={discoveredLatinSecrets}
+        onDiscoverLatinSecret={onDiscoverLatinSecret}
         onPinToGrimoire={onPinToGrimoire}
+        onOpenLatinCourse={onOpenLatinCourse}
       />
 
       {/* Minimal Top-Left Concordance Search Trigger */}
@@ -54,7 +63,7 @@ export const InteractiveLibrary: React.FC<Props> = ({
         <div className="absolute left-5 top-14 z-30 w-96 max-w-[90vw] rounded-2xl border border-brass/45 bg-obsidian/95 p-4 shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-aether">
-              <ScrollText className="h-3.5 w-3.5" /> 32-Volume Concordance
+              <ScrollText className="h-3.5 w-3.5" /> 91-Volume Concordance
             </span>
             <button
               type="button"
@@ -77,7 +86,7 @@ export const InteractiveLibrary: React.FC<Props> = ({
           <div className="mt-3 max-h-72 space-y-2 overflow-y-auto">
             {searchQuery.trim().length < 2 ? (
               <p className="py-4 text-center font-serif text-xs italic text-vellum/55">
-                Type 2+ characters to search across all 32 offline public-domain volumes.
+                Type 2+ characters to search across all 91 offline public-domain volumes.
               </p>
             ) : concordanceHits.length === 0 ? (
               <p className="py-4 text-center font-serif text-xs italic text-vellum/55">
