@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/"><img src="https://img.shields.io/badge/version-0.0.1--alpha-e8c476?style=for-the-badge" alt="Version 0.0.1-alpha" /></a>
+  <a href="https://github.com/petebiggam357/gungnir/releases/tag/v0.0.1-alpha"><img src="https://img.shields.io/badge/version-0.0.1--alpha-e8c476?style=for-the-badge" alt="Version 0.0.1-alpha" /></a>
   <a href="#desktop-installers"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-58b4d1?style=for-the-badge" alt="Platforms" /></a>
   <a href="#33-puzzle-initiation"><img src="https://img.shields.io/badge/initiation-33%20Codex%20Puzzles-c9a25e?style=for-the-badge" alt="33 Puzzles" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8f2d38?style=for-the-badge" alt="MIT License" /></a>
