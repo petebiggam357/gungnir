@@ -3,6 +3,10 @@ import * as THREE from 'three';
 import { Crosshair, Highlighter, Sparkles, X } from 'lucide-react';
 import celestialCeilingImg from '../../assets/art/celestial-ceiling.jpg';
 import gungnirCrestImg from '../../assets/art/gungnir-crest.png';
+import texMosaicFloorImg from '../../assets/art/tex-mosaic-floor.webp';
+import texMahoganyImg from '../../assets/art/tex-mahogany.webp';
+import texDarkMarbleImg from '../../assets/art/tex-dark-marble.webp';
+import texAlabasterMarbleImg from '../../assets/art/tex-alabaster-marble.webp';
 import { LIBRARY_WINGS, PUBLIC_DOMAIN_BOOKS } from '../catalog/publicDomainBooks';
 import { CELESTIAL_CONSTELLATIONS, ConstellationLore } from '../data/constellations';
 import { PublicDomainBook } from '../../types/gungnir';
@@ -18,10 +22,7 @@ import {
   createDustMoteTexture,
   createEmeraldTabletTexture,
   createFillerBookTexture,
-  createFlutedMarbleTexture,
   createLatinInscriptionPlaqueTexture,
-  createMahoganyWoodTexture,
-  createMosaicFloorTexture,
   createPillarEmblemTexture,
   createRecordSleeveTexture,
   createWingPlaqueTexture
@@ -154,12 +155,27 @@ export const ThreeLibraryScene: React.FC<Props> = ({
       disposables.push(chainGeo);
     });
 
-    // 1. Reflective Black & White Checkered Marble Mosaic Floor
-    const floorTex = createMosaicFloorTexture();
+    // Shared TextureLoader & Anisotropy for Nano Banana 3 PBR Textures
+    const texLoader = new THREE.TextureLoader();
+    const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const loadPbrTex = (url: string, repX: number, repY: number) => {
+      const t = texLoader.load(url);
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(repX, repY);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = maxAniso;
+      return t;
+    };
+
+    // 1. Reflective Nero Marquina & Ivory Travertine Marble Mosaic Floor (Nano Banana 3 PBR)
+    const floorTex = loadPbrTex(texMosaicFloorImg, 4.5, 9.5);
     const floorMat = new THREE.MeshStandardMaterial({
       map: floorTex,
-      roughness: 0.24,
-      metalness: 0.12
+      bumpMap: floorTex,
+      bumpScale: 0.014,
+      roughness: 0.22,
+      metalness: 0.16
     });
     const floorGeo = new THREE.PlaneGeometry(18, 38);
     const floor = new THREE.Mesh(floorGeo, floorMat);
@@ -168,7 +184,7 @@ export const ThreeLibraryScene: React.FC<Props> = ({
     scene.add(floor);
     disposables.push(floorTex, floorMat, floorGeo);
 
-    // 2. Hidden Masonic Mosaic Keystone on the Floor between the Two Pillars
+    // 2. Hidden Mosaic Keystone on the Floor between the Two Pillars
     const keystoneGeo = new THREE.CylinderGeometry(0.42, 0.48, 0.04, 6);
     const keystoneMat = new THREE.MeshStandardMaterial({
       color: '#e8c476',
@@ -182,17 +198,21 @@ export const ThreeLibraryScene: React.FC<Props> = ({
     scene.add(keystoneMesh);
     disposables.push(keystoneGeo, keystoneMat);
 
-    // 3. Two Monumental Emblematic 3D Pillars — Boaz (Moon / Dark Marble) & Jachin (Sun / Alabaster Marble)
-    const darkMarbleTex = createFlutedMarbleTexture('dark');
-    const lightMarbleTex = createFlutedMarbleTexture('light');
+    // 3. Two Monumental Emblematic 3D Pillars — Boaz (Moon / Nero Marble) & Jachin (Sun / Alabaster Marble)
+    const darkMarbleTex = loadPbrTex(texDarkMarbleImg, 1, 2);
+    const lightMarbleTex = loadPbrTex(texAlabasterMarbleImg, 1, 2);
     const boazMat = new THREE.MeshStandardMaterial({
       map: darkMarbleTex,
-      roughness: 0.34,
+      bumpMap: darkMarbleTex,
+      bumpScale: 0.02,
+      roughness: 0.28,
       metalness: 0.22
     });
     const jachinMat = new THREE.MeshStandardMaterial({
       map: lightMarbleTex,
-      roughness: 0.36,
+      bumpMap: lightMarbleTex,
+      bumpScale: 0.018,
+      roughness: 0.3,
       metalness: 0.14
     });
     const plinthGeo = new THREE.BoxGeometry(1.32, 0.42, 1.32);
@@ -335,7 +355,6 @@ export const ThreeLibraryScene: React.FC<Props> = ({
     disposables.push(jachinEmblemTex, jachinEmblemMat, sunOrbGeo, sunOrbMat, rayGeo);
 
     // 4. Vaulted Painted Celestial Ceiling Dome (Look Up with Mouse!)
-    const texLoader = new THREE.TextureLoader();
     const ceilingTex = texLoader.load(celestialCeilingImg);
     ceilingTex.colorSpace = THREE.SRGBColorSpace;
     const domeGeo = new THREE.SphereGeometry(
@@ -398,11 +417,13 @@ export const ThreeLibraryScene: React.FC<Props> = ({
     });
 
     // 6. Six Towering 3D Mahogany Bookcase Wings with Brass Section Plaques & Titled 3D Books
-    const woodTex = createMahoganyWoodTexture();
+    const woodTex = loadPbrTex(texMahoganyImg, 2, 2);
     const woodMat = new THREE.MeshStandardMaterial({
       map: woodTex,
-      roughness: 0.62,
-      metalness: 0.08
+      bumpMap: woodTex,
+      bumpScale: 0.016,
+      roughness: 0.48,
+      metalness: 0.1
     });
     const pageEdgeMat = new THREE.MeshStandardMaterial({
       color: '#d8c59e',
