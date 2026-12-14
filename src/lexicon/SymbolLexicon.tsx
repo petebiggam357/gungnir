@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, Sparkles } from 'lucide-react';
 import { soundEngine } from '../audio/SoundEngine';
+import chamberBgImg from '../assets/art/chamber-bg.webp';
 
 interface GlyphPart {
   id: string;
@@ -305,7 +306,16 @@ export const SymbolLexicon: React.FC<Props> = ({ onDiscoverEuclidKey }) => {
   };
 
   return (
-    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden bg-[#06070a]">
+    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: `url(${chamberBgImg})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#0b0d14]/84"
+      />
       {/* Header */}
       <div className="border-b border-brass/30 bg-obsidian/95 px-6 py-4">
         <div className="text-[10px] uppercase tracking-[0.26em] text-aether">

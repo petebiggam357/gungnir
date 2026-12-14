@@ -83,7 +83,7 @@ Before entering the Grand Virtual Library, the seeker must unbind **33 interacti
 
 GitHub Actions (`.github/workflows/build-desktop.yml`) builds native desktop installers for:
 - **Windows**: `Gungnir-0.0.1-alpha-win-x64.exe` (NSIS & Portable)
-- **macOS**: `Gungnir-0.0.1-alpha-mac-universal.dmg`
+- **macOS**: `Gungnir-0.0.1-alpha-mac-arm64.dmg`
 - **Linux**: `Gungnir-0.0.1-alpha-linux-x86_64.AppImage`
 
 ---

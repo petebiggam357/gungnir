@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { MYSTERY_VAULTS } from '../vaults/vaultData';
 import { soundEngine } from '../audio/SoundEngine';
+import sanctumSceneImg from '../assets/art/sanctum-scene.webp';
 
 interface Props {
   onSelectVault: (vaultId: string) => void;
@@ -27,7 +28,16 @@ export const SyncretismConstellation: React.FC<Props> = ({ onSelectVault }) => {
   const activeVault = MYSTERY_VAULTS.find((v) => v.id === hoveredId) || MYSTERY_VAULTS[0];
 
   return (
-    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden bg-void/95">
+    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: `url(${sanctumSceneImg})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#0b0d14]/88"
+      />
       <div className="border-b border-brass/30 bg-obsidian/95 px-6 py-4">
         <div className="text-[11px] uppercase tracking-[0.22em] text-aether">
           Celestial Knowledge Graph • Cross-Cultural Transmission

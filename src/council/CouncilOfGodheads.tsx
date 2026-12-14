@@ -7,6 +7,7 @@ import odinImg from '../assets/council/odin.jpg';
 import hermesImg from '../assets/council/hermes.jpg';
 import sophiaImg from '../assets/council/sophia.jpg';
 import architectImg from '../assets/council/architect.jpg';
+import sanctumSceneImg from '../assets/art/sanctum-scene.webp';
 
 type PersonaId = 'council' | 'odin' | 'hermes' | 'sophia' | 'architect';
 
@@ -327,14 +328,23 @@ export const CouncilOfGodheads: React.FC<Props> = ({
   }
 
   return (
-    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden bg-void/95">
+    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: `url(${sanctumSceneImg})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#0b0d14]/86"
+      />
       {/* Header with Local LLM Status */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brass/30 bg-obsidian/95 px-6 py-3">
         <div className="flex items-center gap-3">
           <DoubleHeadedRavenLogo className="h-10 w-10" secretAwakened />
           <div>
             <div className="text-[10px] uppercase tracking-[0.22em] text-aether">
-              Sanctum Sanctorum • Local LLM + 32-Volume RAG
+              Sanctum Sanctorum • Local LLM + 91-Volume RAG
             </div>
             <h2 className="font-serif text-lg font-bold text-gold">
               The Council of Godheads

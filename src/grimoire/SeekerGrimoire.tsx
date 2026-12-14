@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Download, Plus, Trash2 } from 'lucide-react';
 import { GrimoireNote } from '../types/gungnir';
 import { soundEngine } from '../audio/SoundEngine';
+import vaultsBgImg from '../assets/art/vaults-bg.webp';
 
 interface Props {
   notes: GrimoireNote[];
@@ -55,7 +56,16 @@ export const SeekerGrimoire: React.FC<Props> = ({ notes, onAddNote, onDeleteNote
   };
 
   return (
-    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden bg-void/95">
+    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: `url(${vaultsBgImg})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#0b0d14]/86"
+      />
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brass/30 bg-obsidian/95 px-6 py-4">
         <div>
           <div className="text-[11px] uppercase tracking-[0.22em] text-aether">
