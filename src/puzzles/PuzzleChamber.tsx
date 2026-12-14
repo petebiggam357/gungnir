@@ -10,6 +10,7 @@ import { HarmonicStringsPuzzle } from './mechanics/HarmonicStringsPuzzle';
 import { StarAstrolabePuzzle } from './mechanics/StarAstrolabePuzzle';
 import { CodexRevealPuzzle } from './mechanics/CodexRevealPuzzle';
 import { ChronosLockPuzzle } from './mechanics/ChronosLockPuzzle';
+import chamberBgImg from '../assets/art/chamber-bg.webp';
 
 interface Props {
   puzzleId: number;
@@ -80,6 +81,21 @@ export const PuzzleChamber: React.FC<Props> = ({
 
   return (
     <div className="relative z-20 flex h-full w-full flex-col overflow-y-auto px-6 pb-24 pt-6">
+      {/* Nano Banana 3 Architectural Rotunda Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: `url(${chamberBgImg})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 35%, rgba(11,13,20,0.68) 0%, rgba(11,13,20,0.88) 72%, rgba(7,8,13,0.96) 100%)'
+        }}
+      />
+
       {/* Top 33-Chamber Progress Strip */}
       <div className="mx-auto mb-5 flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 rounded-xl border border-brass/30 bg-obsidian/85 px-4 py-3 backdrop-blur-md">
         <div>

@@ -3,348 +3,502 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Gungnir — The Arcane Observatory &amp; Ancient Mystery Library (v0.0.1-alpha)</title>
+  <title>Gungnir — The Arcane Observatory &amp; Ancient Mystery Library</title>
   <meta
     name="description"
-    content="Open-source 3D walkable esoteric library and 33-puzzle initiation game for Windows, macOS, and Linux: 91 offline public-domain tomes, Schola Latina 18-lesson Latin course, 3D Emerald Tablet of Thoth replica, 3D antique globe, 12 Mystery School Vaults, and Victorian brass-horn gramophone."
+    content="Open-source 3D walkable ancient library and 33-puzzle initiation desktop app for Windows, macOS, and Linux with 91 offline public-domain tomes, Schola Latina, and a 3D Emerald Tablet replica."
   />
   <link rel="icon" type="image/png" href="crest.png" />
   <style>
     :root {
-      --bg: #07080d;
-      --surface: #0e1018;
-      --card: #131622;
-      --border: #2a241b;
-      --border-gold: rgba(232, 196, 118, 0.35);
-      --text: #f3ead3;
-      --muted: #b0a48a;
-      --gold: #e8c476;
+      --bg: #0b0d14;
+      --surface: #121520;
+      --card: #171b28;
+      --border: rgba(230, 195, 115, 0.24);
+      --border-strong: rgba(230, 195, 115, 0.56);
+      --text: #efe5cc;
+      --muted: #bcb098;
+      --gold: #e6c373;
       --brass: #c9a25e;
-      --aether: #58b4d1;
-      --emerald: #34d399;
+      --aether: #5cb8d4;
+      --ink-dark: #0b0d14;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 20% 0%, rgba(201, 162, 94, 0.12), transparent 42%),
-        radial-gradient(circle at 82% 8%, rgba(88, 180, 209, 0.1), transparent 38%),
-        var(--bg);
+      font-family: var(--font-sans);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
-    .serif { font-family: Georgia, "Times New Roman", serif; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 26px 20px 76px; }
 
-    /* Navbar */
-    nav {
+    /* Unobtrusive Fixed Header — hidden at y=0, revealed on scroll or keyboard focus */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--border-gold);
-      flex-wrap: wrap;
+      padding: 14px 24px;
+      background: rgba(11, 13, 20, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 220ms ease, visibility 220ms ease, transform 220ms ease;
     }
-    .logo-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--gold);
-      font-family: Georgia, serif;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: 0.08em;
+    .site-header.visible,
+    .site-header:focus-within {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
-    .logo-row img { width: 42px; height: 42px; object-fit: contain; }
-    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      transition: color 0.15s ease;
-    }
-    .nav-links a:hover { color: var(--gold); }
-
-    /* Hero */
-    .hero { padding: 52px 0 34px; text-align: center; }
-    .crest-hero {
-      width: 108px;
-      height: 108px;
-      object-fit: contain;
-      margin: 0 auto 14px;
-      display: block;
-      filter: drop-shadow(0 0 24px rgba(232, 196, 118, 0.35));
-    }
-    .pill {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(201, 162, 94, 0.14);
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(32px, 5vw, 54px);
-      line-height: 1.12;
-      margin: 16px auto 14px;
-      max-width: 880px;
-      color: var(--gold);
-    }
-    .sub {
-      color: var(--muted);
-      font-size: 18px;
-      max-width: 760px;
-      margin: 0 auto 30px;
-    }
-    .cta-row {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .btn {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
+      gap: 10px;
       text-decoration: none;
-      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+    }
+    .brand img { width: 32px; height: 32px; object-fit: contain; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
       color: var(--text);
-      background: var(--surface);
-      transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 160ms ease;
     }
-    .btn:hover { transform: translateY(-1px); border-color: var(--gold); }
-    .btn.primary {
-      background: linear-gradient(135deg, var(--brass), var(--gold));
-      color: #0b0c10;
-      border-color: var(--gold);
-    }
-    .btn.primary:hover { filter: brightness(1.08); }
-    .btn.aether {
-      background: rgba(88, 180, 209, 0.14);
-      color: var(--aether);
-      border-color: rgba(88, 180, 209, 0.45);
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--gold); }
+
+    /* Nano Banana 3 — 2.5D Multi-Plane Parallax Cover Stage */
+    #cover-stage {
+      --mx: 0;
+      --my: 0;
+      --sy: 0;
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 620px;
+      max-height: 1040px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    /* Stats Strip */
+    .parallax-plane {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .p-scene {
+      z-index: 1;
+      width: 110%;
+      height: 112%;
+      transform: translate3d(
+        calc(-50% + var(--mx) * -14px),
+        calc(-50% + var(--my) * -10px + var(--sy) * 0.14px),
+        0
+      );
+    }
+
+    .cover-top-scrim {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 44%;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(11, 13, 20, 0.8) 0%,
+        rgba(11, 13, 20, 0.42) 56%,
+        rgba(11, 13, 20, 0) 100%
+      );
+    }
+
+    .cover-title-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(28px, 6vh, 64px) 20px 0;
+      text-align: center;
+    }
+
+    .cover-crest {
+      width: clamp(68px, 8vw, 96px);
+      height: clamp(68px, 8vw, 96px);
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 6px 24px rgba(11, 13, 20, 0.92));
+    }
+
+    h1.cover-title {
+      margin: 0;
+      font-size: clamp(3rem, 7.6vw, 6.2rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: var(--gold);
+      text-shadow: 0 8px 34px rgba(11, 13, 20, 0.95);
+    }
+
+    .p-mid {
+      z-index: 3;
+      width: 106%;
+      height: 108%;
+      transform: translate3d(
+        calc(-50% + var(--mx) * -28px),
+        calc(-50% + var(--my) * -18px + var(--sy) * 0.06px),
+        0
+      );
+    }
+
+    .p-near {
+      z-index: 4;
+      width: 110%;
+      height: 112%;
+      transform: translate3d(
+        calc(-50% + var(--mx) * -42px),
+        calc(-50% + var(--my) * -26px + var(--sy) * -0.05px),
+        0
+      );
+    }
+
+    .cover-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 46%;
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(11, 13, 20, 0.98) 0%,
+        rgba(11, 13, 20, 0.88) 46%,
+        rgba(11, 13, 20, 0) 100%
+      );
+    }
+
+    .cover-footer {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 760px;
+      padding: 0 20px clamp(26px, 4.5vh, 46px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cover-sub {
+      margin: 0;
+      max-width: 600px;
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .cover-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--ink-dark);
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      transition: filter 160ms ease, transform 160ms ease;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .cmd-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+      padding: 8px 10px 8px 14px;
+      border-radius: 10px;
+      background: rgba(18, 21, 32, 0.94);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    .cmd-bar code {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: min(360px, 56vw);
+    }
+    .cmd-copy {
+      flex-shrink: 0;
+      background: rgba(230, 195, 115, 0.16);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .cmd-copy:hover,
+    .cmd-copy:focus-visible {
+      background: var(--gold);
+      color: var(--ink-dark);
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 20px 84px;
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin: 34px 0 44px;
+      gap: 14px;
+      margin-bottom: 64px;
     }
     .stat {
       background: var(--card);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 14px;
+      padding: 20px 14px;
       text-align: center;
     }
     .stat strong {
       display: block;
-      font-family: Georgia, serif;
       font-size: 28px;
+      font-weight: 800;
       color: var(--gold);
       line-height: 1.1;
     }
     .stat span {
       display: block;
-      margin-top: 4px;
-      font-size: 11px;
+      margin-top: 6px;
+      font-size: 13px;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
     }
 
-    h2 {
-      font-family: Georgia, serif;
-      font-size: 28px;
-      margin: 52px 0 10px;
+    main section { margin-top: 64px; }
+    main section h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
       color: var(--gold);
     }
     .section-lead {
+      margin: 0 0 24px;
       color: var(--muted);
-      margin: 0 0 20px;
-      font-size: 15px;
+      font-size: 16px;
+      max-width: 720px;
     }
 
-    /* Screenshots Grid */
+    /* Screenshots Showcase */
     .shot-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
     .shot-card {
       background: var(--card);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      transition: transform 180ms ease, border-color 180ms ease;
     }
-    .shot-card:hover {
-      transform: translateY(-3px);
+    .shot-card:hover,
+    .shot-card:focus-visible {
+      transform: translateY(-2px);
       border-color: var(--gold);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
     }
     .shot-card img {
       width: 100%;
       aspect-ratio: 16 / 9.5;
       object-fit: cover;
       display: block;
-      background: #05060a;
+      background: var(--surface);
     }
     .shot-cap {
-      padding: 12px 15px;
-      font-size: 13px;
-      color: var(--text);
-      border-top: 1px solid rgba(232, 196, 118, 0.16);
+      padding: 14px 16px;
     }
     .shot-cap strong {
       display: block;
-      font-family: Georgia, serif;
-      color: var(--gold);
-      font-size: 14px;
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 4px;
     }
-    .shot-cap span { color: var(--muted); font-size: 12px; }
+    .shot-cap span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
     /* Downloads */
     .dl-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
     .dl-card {
-      background: var(--surface);
-      border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
       text-decoration: none;
       color: var(--text);
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: border-color 160ms ease, transform 160ms ease;
     }
-    .dl-card:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .dl-card .os { font-weight: 800; color: var(--gold); font-size: 15px; }
-    .dl-card .file { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--aether); word-break: break-all; }
-    .dl-card .note { font-size: 12px; color: var(--muted); }
+    .dl-card:hover,
+    .dl-card:focus-visible {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .dl-card .os { font-weight: 800; color: var(--gold); font-size: 16px; }
+    .dl-card .file { font-family: var(--font-mono); font-size: 12.5px; color: var(--aether); word-break: break-all; }
+    .dl-card .note { font-size: 13px; color: var(--muted); }
 
     pre {
+      margin: 18px 0 0;
       background: var(--surface);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 16px 18px;
       overflow-x: auto;
+      font-family: var(--font-mono);
       font-size: 13px;
-      color: #e8dec5;
-      margin-top: 16px;
+      color: var(--text);
     }
 
-    /* Features Grid */
-    .grid {
+    /* Feature Grid */
+    .feature-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
     }
-    .card {
+    .feature {
       background: var(--card);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px;
     }
-    .card .tag {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--aether);
-      margin-bottom: 6px;
-    }
-    .card h3 {
+    .feature h3 {
       margin: 0 0 8px;
-      font-family: Georgia, serif;
       font-size: 18px;
+      font-weight: 700;
       color: var(--gold);
     }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
 
-    /* Support / Notice */
-    .notice {
-      margin-top: 48px;
-      padding: 20px 22px;
+    /* Support Band */
+    .support {
+      margin-top: 64px;
+      padding: 22px 24px;
       border-radius: 14px;
       background: var(--surface);
-      border: 1px solid var(--border-gold);
-      color: var(--muted);
-      font-size: 14px;
+      border: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .wallet-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #07080d;
-      border: 1px solid var(--border-gold);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
+    .support h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
       color: var(--gold);
-      flex-wrap: wrap;
     }
-    .copy-btn {
-      background: rgba(232, 196, 118, 0.18);
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: var(--gold); color: #07080d; }
-
-    footer {
-      margin-top: 32px;
-      text-align: center;
+    .support p {
+      margin: 0;
+      font-size: 14px;
       color: var(--muted);
-      font-size: 13px;
     }
-    footer a { color: var(--gold); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+
+    .site-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .site-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .site-footer a:hover { text-decoration: underline; }
 
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(4, 5, 9, 0.92);
+      z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      z-index: 999;
-      backdrop-filter: blur(6px);
+      background: rgba(11, 13, 20, 0.92);
+      backdrop-filter: blur(8px);
     }
     .lightbox.open { display: flex; }
     .lightbox-inner {
@@ -355,197 +509,254 @@
     .lightbox-inner img {
       max-width: 100%;
       max-height: 82vh;
-      border-radius: 14px;
-      border: 1px solid var(--gold);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.9);
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
     }
-    .lightbox-caption {
+    .lightbox-cap {
       margin-top: 12px;
-      font-family: Georgia, serif;
-      color: var(--gold);
+      color: var(--text);
       font-size: 15px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .site-header { padding: 12px 16px; }
+      .nav-links { gap: 12px; }
+      #cover-stage { min-height: 580px; }
+      .cmd-bar { width: 100%; justify-content: space-between; }
+      .cmd-bar code { max-width: calc(100% - 76px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .parallax-plane {
+        transform: translate3d(-50%, -50%, 0) !important;
+        transition: none !important;
+      }
+      .site-header,
+      .btn-primary,
+      .shot-card,
+      .dl-card { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav>
-      <a class="logo-row" href="#">
-        <img src="crest.png" alt="Gungnir Raven Crest" />
-        <span>GUNGNIR</span>
-      </a>
-      <div class="nav-links">
-        <a href="#screenshots">Screenshots</a>
-        <a href="#downloads">Downloads</a>
-        <a href="#features">What's Inside</a>
-        <a href="https://github.com/petebiggam357/gungnir/releases/tag/v0.0.1-alpha" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/petebiggam357/gungnir" target="_blank" rel="noopener">GitHub Repo</a>
-      </div>
+  <header id="site-header" class="site-header">
+    <a class="brand" href="#cover-stage">
+      <img src="crest.png" alt="Gungnir Crest" />
+      <span>GUNGNIR</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#screenshots">Screenshots</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#features">Features</a>
+      <a href="https://github.com/petebiggam357/gungnir" target="_blank" rel="noopener">GitHub</a>
     </nav>
+  </header>
 
-    <header class="hero">
-      <img class="crest-hero" src="crest.png" alt="Gungnir Crowned Double-Headed Raven Crest" />
-      <span class="pill">Open Source • v0.0.1-alpha • Offline-First Desktop App</span>
-      <h1>The Arcane Observatory &amp; Ancient Mystery Library</h1>
-      <p class="sub">
-        Unbind <strong>33 animated codex trials</strong> to enter a real-time <strong>3D walkable ancient library</strong> housing <strong>91 offline public-domain tomes</strong>, a <strong>18-lesson Latin academy</strong>, a carved <strong>3D Emerald Tablet of Thoth replica</strong>, a <strong>3D antique globe</strong>, and a <strong>Victorian brass-horn gramophone</strong>.
+  <section id="cover-stage" aria-label="Gungnir Hero">
+    <img class="parallax-plane p-scene" src="assets/parallax/sanctum-scene.webp" alt="Candlelit ancient library nave and circular brass astrolabe archway" />
+    <div class="cover-top-scrim" aria-hidden="true"></div>
+
+    <div class="cover-title-wrap">
+      <img class="cover-crest" src="crest.png" alt="Gungnir Crowned Double-Headed Raven Crest" />
+      <h1 class="cover-title">GUNGNIR</h1>
+    </div>
+
+    <img class="parallax-plane p-mid" src="assets/parallax/sanctum-mid.webp" alt="" aria-hidden="true" />
+    <img class="parallax-plane p-near" src="assets/parallax/sanctum-near.webp" alt="" aria-hidden="true" />
+
+    <div class="cover-scrim" aria-hidden="true"></div>
+
+    <div class="cover-footer">
+      <p class="cover-sub">
+        Unseal 33 ancient trials to enter a 3D walkable library of 91 offline tomes, Latin lessons, and relics.
       </p>
-      <div class="cta-row">
-        <a class="btn primary" href="#downloads">Download v0.0.1-alpha</a>
-        <a class="btn aether" href="#screenshots">Explore Screenshots</a>
-        <a class="btn" href="https://github.com/petebiggam357/gungnir" target="_blank" rel="noopener">View Source on GitHub</a>
+      <div class="cover-actions">
+        <a class="btn-primary" href="#downloads">Download v0.0.1-alpha</a>
+        <div class="cmd-bar">
+          <code id="clone-cmd">git clone https://github.com/petebiggam357/gungnir.git</code>
+          <button class="cmd-copy" type="button" onclick="copyText('clone-cmd', this, 'Copy')">Copy</button>
+        </div>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <section class="stats" aria-label="Gungnir Highlights">
-      <div class="stat"><strong>33</strong><span>Initiation Puzzles</span></div>
+  <main>
+    <div class="stats" aria-label="Archive Highlights">
+      <div class="stat"><strong>33</strong><span>Initiation Trials</span></div>
       <div class="stat"><strong>91</strong><span>Offline Tomes</span></div>
       <div class="stat"><strong>38,000+</strong><span>Readable Pages</span></div>
       <div class="stat"><strong>18</strong><span>Latin Lessons</span></div>
       <div class="stat"><strong>12</strong><span>Mystery Vaults</span></div>
       <div class="stat"><strong>12</strong><span>78 RPM Records</span></div>
-    </section>
+    </div>
 
     <section id="screenshots">
       <h2>Inside the Observatory</h2>
-      <p class="section-lead">Live captures directly from the Electron desktop build — click any screenshot to enlarge.</p>
+      <p class="section-lead">Direct captures from the Electron desktop build. Select any screenshot to inspect full-size.</p>
       <div class="shot-grid">
-        <div class="shot-card" onclick="openLightbox('screenshots/sanctum-gate.png', 'Sanctum Gate — Entry Threshold to the 33 Trials')">
-          <img src="screenshots/sanctum-gate.png" alt="Sanctum Gate Landing Screen" loading="lazy" />
+        <button class="shot-card" type="button" onclick="openLightbox('screenshots/sanctum-gate.png', 'Sanctum Gate — 2.5D Parallax Opening Threshold')">
+          <img src="screenshots/sanctum-gate.png" alt="Sanctum Gate 2.5D Parallax Opening" loading="lazy" />
           <div class="shot-cap">
-            <strong>Sanctum Gate &amp; Threshold</strong>
-            <span>Atmospheric landing portal with live seal counter and Astrolabe HUD</span>
+            <strong>Sanctum Gate</strong>
+            <span>Multi-plane 2.5D parallax threshold with live seal progress</span>
           </div>
-        </div>
-        <div class="shot-card" onclick="openLightbox('screenshots/3d-library.png', '3D Walkable Grand Library — Bookcases, Gramophone, Hidden Latin Plinths & Glowing Emerald Tablet')">
+        </button>
+        <button class="shot-card" type="button" onclick="openLightbox('screenshots/3d-library.png', '3D Walkable Grand Library — Bookcases, Gramophone & Emerald Tablet Replica')">
           <img src="screenshots/3d-library.png" alt="3D Walkable Grand Library" loading="lazy" />
           <div class="shot-cap">
             <strong>3D Walkable Grand Library</strong>
-            <span>WASD + mouse look, painted celestial dome, Victorian gramophone &amp; Emerald Tablet replica</span>
+            <span>WASD exploration, painted star dome, gramophone, and Emerald Tablet replica</span>
           </div>
-        </div>
-        <div class="shot-card" onclick="openLightbox('screenshots/puzzle-chamber.png', '33-Puzzle Initiation Gate — Cipher Wheels & 8 Interactive Mechanics')">
+        </button>
+        <button class="shot-card" type="button" onclick="openLightbox('screenshots/puzzle-chamber.png', '33-Puzzle Initiation Chamber — Basalt Rotunda & Cipher Wheel')">
           <img src="screenshots/puzzle-chamber.png" alt="33-Puzzle Initiation Chamber" loading="lazy" />
           <div class="shot-cap">
-            <strong>33-Puzzle Initiation Gate</strong>
-            <span>Three trials across 8 animated mechanics with historical Codex lore</span>
+            <strong>33-Puzzle Initiation Chamber</strong>
+            <span>Eight animated puzzle mechanics paired with historical codex lore</span>
           </div>
-        </div>
-        <div class="shot-card" onclick="openLightbox('screenshots/schola-latina.png', 'Schola Latina — 6-Module, 18-Lesson Classical & Hermetic Latin Academy')">
+        </button>
+        <button class="shot-card" type="button" onclick="openLightbox('screenshots/schola-latina.png', 'Schola Latina — 18-Lesson Classical & Hermetic Latin Academy')">
           <img src="screenshots/schola-latina.png" alt="Schola Latina Latin Course" loading="lazy" />
           <div class="shot-cap">
-            <strong>Schola Latina (Latin Course)</strong>
-            <span>18 structured lessons, 42 flashcards, grammar tables &amp; 7 hidden 3D epigraphs</span>
+            <strong>Schola Latina</strong>
+            <span>Six-module Latin curriculum, 42 pronunciation flashcards, and hidden 3D epigraphs</span>
           </div>
-        </div>
-        <div class="shot-card" onclick="openLightbox('screenshots/sacred-atlas.png', '3D Antique Library Globe & Historical Timeline (1600 BCE – 1700 CE)')">
-          <img src="screenshots/sacred-atlas.png" alt="3D Sacred Atlas Antique Globe" loading="lazy" />
+        </button>
+        <button class="shot-card" type="button" onclick="openLightbox('screenshots/sacred-atlas.png', '3D Antique Library Globe & Historical Timeline')">
+          <img src="screenshots/sacred-atlas.png" alt="3D Antique Library Globe" loading="lazy" />
           <div class="shot-cap">
             <strong>3D Sacred Atlas Globe</strong>
-            <span>Spin freely and scrub 3,300 years of mystery schools with 3D heraldic flags</span>
+            <span>Interactive vintage globe spanning 1600 BCE to 1700 CE with heraldic pins</span>
           </div>
-        </div>
-        <div class="shot-card" onclick="openLightbox('screenshots/mystery-vaults.png', '12 Source-Cited Ancient Mystery School Vaults')">
+        </button>
+        <button class="shot-card" type="button" onclick="openLightbox('screenshots/mystery-vaults.png', '12 Source-Cited Ancient Mystery School Vaults')">
           <img src="screenshots/mystery-vaults.png" alt="12 Ancient Mystery School Vaults" loading="lazy" />
           <div class="shot-cap">
             <strong>12 Mystery School Vaults</strong>
-            <span>Non-dogmatic historical lineages, primary witness accounts &amp; cross-links</span>
+            <span>Structured historical lineages, primary witness accounts, and cross-references</span>
           </div>
-        </div>
+        </button>
       </div>
     </section>
 
     <section id="downloads">
-      <h2>Native Desktop Installers (v0.0.1-alpha)</h2>
-      <p class="section-lead">Built automatically via GitHub Actions for Windows, macOS, and Linux — 100% offline-capable once installed.</p>
+      <h2>Desktop Installers</h2>
+      <p class="section-lead">Pre-release v0.0.1-alpha builds for Windows, macOS, and Linux — 100% offline once installed.</p>
       <div class="dl-grid">
         <a class="dl-card" href="https://github.com/petebiggam357/gungnir/releases/tag/v0.0.1-alpha" target="_blank" rel="noopener">
           <span class="os">Windows (.exe)</span>
           <span class="file">Gungnir-0.0.1-alpha-win-x64.exe</span>
-          <span class="note">NSIS Installer &amp; Portable executable</span>
+          <span class="note">NSIS installer and portable binary</span>
         </a>
         <a class="dl-card" href="https://github.com/petebiggam357/gungnir/releases/tag/v0.0.1-alpha" target="_blank" rel="noopener">
           <span class="os">macOS (.dmg)</span>
           <span class="file">Gungnir-0.0.1-alpha-mac-universal.dmg</span>
-          <span class="note">Universal Apple Silicon &amp; Intel disk image</span>
+          <span class="note">Universal Apple Silicon and Intel image</span>
         </a>
         <a class="dl-card" href="https://github.com/petebiggam357/gungnir/releases/tag/v0.0.1-alpha" target="_blank" rel="noopener">
           <span class="os">Linux (.AppImage)</span>
           <span class="file">Gungnir-0.0.1-alpha-linux-x86_64.AppImage</span>
-          <span class="note">Portable x86_64 AppImage (Ubuntu, Pop!_OS, Fedora, Arch)</span>
+          <span class="note">Portable x86_64 desktop bundle</span>
         </a>
       </div>
-
-      <pre><code># Or run locally from source (Node.js 18+):
-git clone https://github.com/petebiggam357/gungnir.git
-cd gungnir
-npm install
-npm run electron:dev</code></pre>
+      <pre><code>git clone https://github.com/petebiggam357/gungnir.git
+cd gungnir &amp;&amp; npm install &amp;&amp; npm run electron:dev</code></pre>
     </section>
 
     <section id="features">
-      <h2>What's Inside Gungnir</h2>
-      <p class="section-lead">Every wing, artifact, book, portrait, and classical recording runs locally offline with zero accounts or telemetry.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="tag">Initiation • 3 Trials</div>
+      <h2>What's Inside</h2>
+      <p class="section-lead">Every volume, portrait, relic, and recording is bundled locally with zero accounts or tracking.</p>
+      <div class="feature-grid">
+        <article class="feature">
           <h3>33-Puzzle Initiation Gate</h3>
-          <p>Solve 33 sequential chambers across <em>Earth &amp; Stone</em>, <em>Fire &amp; Mercury</em>, and <em>Aether &amp; Starlight</em> using Cipher Wheels, Magic Squares, Alchemical Crucibles, Sigil Tracing, Monochord Harmonics, Star Astrolabes, Palimpsests, and Chronos Locks.</p>
-        </div>
-        <div class="card">
-          <div class="tag">WebGL • Three.js</div>
+          <p>Three trials across Cipher Wheels, Magic Squares, Alchemical Crucibles, Sigil Tracing, Monochord Harmonics, Star Astrolabes, Palimpsests, and Chronos Locks.</p>
+        </article>
+        <article class="feature">
           <h3>3D Library &amp; Emerald Tablet Replica</h3>
-          <p>Walk down a candlelit grand nave with 6 mahogany bookcase wings, lift the glowing <strong>3D Carved Emerald Tablet of Thoth Replica</strong> (<em>Tabula Smaragdina</em> + Isaac Newton’s 1680 translation) off the Hermetic shelf, and pan upward to discover 10 hidden ceiling stars.</p>
-        </div>
-        <div class="card">
-          <div class="tag">Offline Archive • 38,000+ Pages</div>
-          <h3>91 Public-Domain Tomes &amp; 3D Lectern</h3>
-          <p>Read 91 curated public-domain texts (78+ full unabridged volumes) on a double-sided 180° 3D page-turning reading lectern with adjustable text sizing, Full-Text Concordance search, and Side-by-Side Comparative Reader.</p>
-        </div>
-        <div class="card">
-          <div class="tag">Language &amp; Secrets</div>
+          <p>Walk six mahogany wings in real-time WebGL, lift the glowing 3D carved Emerald Tablet of Thoth off the Hermetic shelf with Isaac Newton's 1680 translation, and search ten hidden ceiling stars.</p>
+        </article>
+        <article class="feature">
+          <h3>91 Offline Public-Domain Tomes</h3>
+          <p>Over 38,000 readable pages on a 180-degree double-sided 3D page-turning lectern with adjustable text scaling, Full-Text Concordance search, and Side-by-Side Comparative Reader.</p>
+        </article>
+        <article class="feature">
           <h3>Schola Latina &amp; 7 Hidden Epigraphs</h3>
-          <p>Learn Classical and Hermetic Latin across 6 progressive modules (18 lessons, quizzes, 42 pronunciation flashcards, and grammar tables), then hunt down and decode 7 concealed Latin carvings around the 3D Grand Hall.</p>
-        </div>
-        <div class="card">
-          <div class="tag">78 RPM Acoustic Audio</div>
+          <p>Study Classical and Hermetic Latin across 18 lessons, quizzes, 42 pronunciation flashcards, and grammar tables, then locate and translate seven concealed bronze epigraphs in the 3D hall.</p>
+        </article>
+        <article class="feature">
           <h3>Victorian Gramophone &amp; Record Crate</h3>
-          <p>Pull any of 12 real Creative Commons / Public Domain classical recordings (Satie, Beethoven, Bach, Chopin, Debussy, Mozart, Vivaldi, Liszt, Rachmaninoff &amp; more) from the wooden crate, flip its 3D album sleeve, and watch the brass tonearm track outer-to-inner groove.</p>
-        </div>
-        <div class="card">
-          <div class="tag">Local AI • Privacy-First</div>
+          <p>Inspect twelve 78 RPM classical recordings with flippable 3D composer sleeves and watch the sculpted brass tonearm track from outer to inner groove.</p>
+        </article>
+        <article class="feature">
           <h3>Secret Council of Godheads</h3>
-          <p>Uncover an unguided 3-key discovery trail to enter the hidden inner sanctum with 4 selectable personas (Odin, Hermes, Athena Sophia, Grand Architect) powered by local Ollama LLM + full library RAG with offline synthesis fallback.</p>
-        </div>
+          <p>Uncover an unguided discovery trail to converse with four wise personas powered by local Ollama LLM + full library RAG with offline synthesis fallback.</p>
+        </article>
       </div>
     </section>
 
-    <section class="notice" aria-label="Support Gungnir">
+    <div class="support">
       <div>
-        <strong style="color:var(--gold);display:block;margin-bottom:4px;">Support Open-Source Development</strong>
-        Gungnir is 100% free, open-source (MIT), and offline-first. Voluntary donations are welcome via <strong>XRP (XRPL)</strong>:
+        <h3>Support Open-Source Development</h3>
+        <p>Gungnir is free and MIT-licensed. Voluntary donations are welcome via XRP (XRPL).</p>
       </div>
-      <div class="wallet-box">
-        <span id="xrp-addr">rNTfyfJaYFbcqSwTKxNwTC322zFziC5LiE</span>
-        <button class="copy-btn" type="button" onclick="copyXrp()">Copy XRP</button>
+      <div class="cmd-bar">
+        <code id="xrp-addr">rNTfyfJaYFbcqSwTKxNwTC322zFziC5LiE</code>
+        <button class="cmd-copy" type="button" onclick="copyText('xrp-addr', this, 'Copy XRP')">Copy XRP</button>
       </div>
-    </section>
+    </div>
 
-    <footer>
-      Gungnir v0.0.1-alpha • MIT License • All bundled texts &amp; recordings are verified Public Domain / Creative Commons (<a href="https://github.com/petebiggam357/gungnir/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a>) •
+    <footer class="site-footer">
+      Gungnir v0.0.1-alpha &middot; MIT License &middot; Public-domain &amp; Creative Commons provenance in
+      <a href="https://github.com/petebiggam357/gungnir/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a> &middot;
       <a href="https://github.com/petebiggam357/gungnir" target="_blank" rel="noopener">github.com/petebiggam357/gungnir</a>
     </footer>
-  </div>
+  </main>
 
-  <!-- Screenshot Lightbox -->
   <div id="lightbox" class="lightbox" onclick="closeLightbox()">
     <div class="lightbox-inner" onclick="event.stopPropagation()">
       <img id="lb-img" src="" alt="" />
-      <div id="lb-cap" class="lightbox-caption"></div>
+      <div id="lb-cap" class="lightbox-cap"></div>
     </div>
   </div>
 
   <script>
+    (() => {
+      const stage = document.getElementById('cover-stage');
+      const header = document.getElementById('site-header');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function updateHeader() {
+        if (window.scrollY > 90) {
+          header.classList.add('visible');
+        } else {
+          header.classList.remove('visible');
+        }
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      if (!reduced && stage) {
+        let tx = 0, ty = 0, cx = 0, cy = 0;
+        window.addEventListener('pointermove', (e) => {
+          tx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.5) * 2));
+          ty = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight - 0.5) * 2));
+        }, { passive: true });
+
+        function tick() {
+          cx += (tx - cx) * 0.08;
+          cy += (ty - cy) * 0.08;
+          const sy = Math.min(window.scrollY, 900);
+          stage.style.setProperty('--mx', cx.toFixed(4));
+          stage.style.setProperty('--my', cy.toFixed(4));
+          stage.style.setProperty('--sy', sy.toFixed(1));
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    })();
+
     function openLightbox(src, caption) {
       document.getElementById('lb-img').src = src;
       document.getElementById('lb-img').alt = caption;
@@ -558,12 +769,11 @@ npm run electron:dev</code></pre>
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
     });
-    function copyXrp() {
-      const addr = document.getElementById('xrp-addr').textContent;
-      navigator.clipboard?.writeText(addr);
-      const btn = document.querySelector('.copy-btn');
+    function copyText(id, btn, label) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(text);
       btn.textContent = 'Copied!';
-      setTimeout(() => (btn.textContent = 'Copy XRP'), 1800);
+      setTimeout(() => (btn.textContent = label), 1800);
     }
   </script>
 </body>

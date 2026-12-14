@@ -4,6 +4,7 @@ import { MYSTERY_VAULTS } from './vaultData';
 import { MysteryVault, PublicDomainBook } from '../types/gungnir';
 import { PUBLIC_DOMAIN_BOOKS } from '../library/catalog/publicDomainBooks';
 import { soundEngine } from '../audio/SoundEngine';
+import vaultsBgImg from '../assets/art/vaults-bg.webp';
 
 interface Props {
   initialVaultId?: string | null;
@@ -26,7 +27,17 @@ export const MysterySchoolVaults: React.FC<Props> = ({
   const relatedBooks = PUBLIC_DOMAIN_BOOKS.filter((b) => vault.relatedBookIds.includes(b.id));
 
   return (
-    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden bg-void/90">
+    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden">
+      {/* Nano Banana 3 Subterranean Archive Gallery Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: `url(${vaultsBgImg})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#0b0d14]/82"
+      />
       {/* Header */}
       <div className="border-b border-brass/30 bg-obsidian/95 px-6 py-4">
         <div className="text-[11px] uppercase tracking-[0.22em] text-aether">

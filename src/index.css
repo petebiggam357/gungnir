@@ -31,6 +31,13 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .nb-plane {
+    transform: translate3d(-50%, -50%, 0) !important;
+    transition: none !important;
+  }
+}
+
 /* Custom arcane scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

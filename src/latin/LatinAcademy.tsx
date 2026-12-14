@@ -23,6 +23,7 @@ import {
 } from './latinCurriculum';
 import { HIDDEN_LATIN_SECRETS } from './hiddenLatinSecrets';
 import { soundEngine } from '../audio/SoundEngine';
+import sanctumSceneImg from '../assets/art/sanctum-scene.webp';
 
 interface Props {
   completedLessons: string[];
@@ -103,7 +104,17 @@ export const LatinAcademy: React.FC<Props> = ({
     activeLesson.quiz.every((q, idx) => quizAnswers[idx] === q.correctIndex);
 
   return (
-    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden bg-void/95 pb-20 text-parchment">
+    <div className="relative z-20 flex h-full w-full flex-col overflow-hidden pb-20 text-parchment">
+      {/* Nano Banana 3 Observatory Nave Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: `url(${sanctumSceneImg})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#0b0d14]/86"
+      />
       {/* Header Banner */}
       <header className="border-b border-brass/35 bg-obsidian/90 px-6 py-4 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">

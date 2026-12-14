@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BookOpen, KeyRound, Sparkles } from 'lucide-react';
-import sanctumGateImg from '../assets/art/sanctum-gate.jpg';
+import sanctumSceneImg from '../assets/art/sanctum-scene.webp';
+import sanctumMidImg from '../assets/art/sanctum-mid.webp';
+import sanctumNearImg from '../assets/art/sanctum-near.webp';
 import { soundEngine } from '../audio/SoundEngine';
 import { DoubleHeadedRavenLogo } from './fx/DoubleHeadedRavenLogo';
 
@@ -25,65 +27,75 @@ export const SanctumGate: React.FC<Props> = ({
   onDiscoverSanctumKey,
   onEnterCouncil
 }) => {
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-    setParallax({ x: nx, y: ny });
-  };
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let rafId = 0;
+
+    const onMove = (e: PointerEvent) => {
+      const nx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight - 0.5) * 2));
+      targetX = nx;
+      targetY = ny;
+    };
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
+      el.style.setProperty('--mx', curX.toFixed(4));
+      el.style.setProperty('--my', curY.toFixed(4));
+      rafId = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <div
-      onMouseMove={handleMove}
-      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#050609]"
+      ref={stageRef}
+      className="nb-cover-stage relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-[#0b0d14]"
+      style={{ '--mx': 0, '--my': 0 } as React.CSSProperties}
     >
-      {/* Full-Bleed Atmospheric Sanctum Gate Backdrop with Smooth Parallax */}
+      {/* Plane 1 (z-scene): Full-Bleed Candlelit Cathedral-Library Nave with 110% x 112% Overscan */}
       <img
-        src={sanctumGateImg}
+        src={sanctumSceneImg}
         alt="The Sanctum Threshold of Gungnir"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55 transition-transform duration-700 ease-out"
+        className="nb-plane pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[112%] w-[110%] max-w-none object-cover object-center"
         style={{
-          transform: `scale(1.08) translate3d(${(-parallax.x * 1.4).toFixed(2)}%, ${(-parallax.y * 1.1).toFixed(2)}%, 0)`
+          transform:
+            'translate3d(calc(-50% + var(--mx) * -14px), calc(-50% + var(--my) * -10px), 0)'
         }}
       />
 
-      {/* Deep Cinematic Chiaroscuro Vignette */}
+      {/* Subtle Upper Vault Contrast Scrim for Monumental Display Title */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[44%]"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 44%, rgba(10,12,18,0.22) 0%, rgba(5,6,9,0.78) 62%, rgba(4,5,8,0.97) 100%)'
+            'linear-gradient(to bottom, rgba(11,13,20,0.78) 0%, rgba(11,13,20,0.42) 58%, rgba(11,13,20,0) 100%)'
         }}
       />
 
-      {/* Architectural Burnished-Gold Hairline Border Frame */}
-      <div className="pointer-events-none absolute inset-5 border border-brass/25 sm:inset-8">
-        <div className="absolute -left-px -top-px h-6 w-6 border-l-2 border-t-2 border-gold/70" />
-        <div className="absolute -right-px -top-px h-6 w-6 border-r-2 border-t-2 border-gold/70" />
-        <div className="absolute -bottom-px -left-px h-6 w-6 border-b-2 border-l-2 border-gold/70" />
-        <div className="absolute -bottom-px -right-px h-6 w-6 border-b-2 border-r-2 border-gold/70" />
-      </div>
-
-      {/* Subtle Checkered Mosaic Threshold Floor */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 opacity-25"
-        style={{
-          backgroundImage: 'repeating-conic-gradient(#e4d5b7 0% 25%, #050609 0% 50%)',
-          backgroundSize: '42px 42px',
-          transform: 'perspective(480px) rotateX(48deg)',
-          transformOrigin: 'bottom center',
-          maskImage: 'linear-gradient(to top, black 25%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to top, black 25%, transparent 100%)'
-        }}
-      />
-
-      {/* Center Minimalist AAA Composition (No Cluttered Box/Card) */}
-      <div className="relative z-20 flex max-w-2xl flex-col items-center px-6 text-center">
-        {/* Floating Double-Headed Raven Emblem */}
-        <div className="mb-3 transition-transform duration-500 hover:scale-105">
+      {/* Plane 2 (z-index: 2): Quiet Upper Copy Pocket — Official Crest & Monumental GUNGNIR Display Title */}
+      <header className="relative z-[2] flex flex-col items-center px-6 pt-7 text-center sm:pt-9">
+        <div className="transition-transform duration-300 hover:scale-105">
           <DoubleHeadedRavenLogo
-            className="h-32 w-32 drop-shadow-[0_0_32px_rgba(232,196,118,0.4)] sm:h-36 sm:w-36"
+            className="h-24 w-24 drop-shadow-[0_6px_26px_rgba(11,13,20,0.9)] sm:h-28 sm:w-28"
             secretAwakened={councilUnlocked || secretDiscoveredCount > 0}
             onSecretEyeClick={() => {
               soundEngine.playClick();
@@ -91,32 +103,58 @@ export const SanctumGate: React.FC<Props> = ({
             }}
           />
         </div>
-
-        {/* Fine Hairline Subtitle */}
-        <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.38em] text-brass/90">
-          <span className="h-px w-10 bg-gradient-to-r from-transparent to-brass/70" />
-          <span>Arcane Observatory &amp; Mystery Library</span>
-          <span className="h-px w-10 bg-gradient-to-l from-transparent to-brass/70" />
-        </div>
-
-        {/* Monumental Engraved Title */}
-        <h1 className="mt-3 font-serif text-6xl font-normal tracking-[0.26em] text-gold drop-shadow-[0_6px_30px_rgba(0,0,0,0.95)] sm:text-7xl">
+        <h1
+          className="mt-1 font-serif font-normal tracking-[0.26em] text-[#e6c373] drop-shadow-[0_6px_28px_rgba(7,8,13,0.96)]"
+          style={{ fontSize: 'clamp(2.8rem, 6.2vw, 5.1rem)', lineHeight: 1.04 }}
+        >
           GUNGNIR
         </h1>
+      </header>
 
-        <p className="mt-4 max-w-lg font-serif text-base italic leading-relaxed text-vellum/85">
-          Walk the candlelit nave, gaze into the painted heavens, and unseal thirty-three
-          ancient mysteries guarded between the Two Pillars.
+      {/* Plane 3 (z-mid): Reference-Chained Sculptural Brass Armillary Cutout */}
+      <img
+        src={sanctumMidImg}
+        alt=""
+        aria-hidden="true"
+        className="nb-plane pointer-events-none absolute left-1/2 top-1/2 z-[3] h-[108%] w-[106%] max-w-none object-cover object-center"
+        style={{
+          transform:
+            'translate3d(calc(-50% + var(--mx) * -26px), calc(-50% + var(--my) * -18px), 0)'
+        }}
+      />
+
+      {/* Plane 4 (z-near): Outer Carved Basalt Archway Pillars & Antique Brass Spandrel Rails */}
+      <img
+        src={sanctumNearImg}
+        alt=""
+        aria-hidden="true"
+        className="nb-plane pointer-events-none absolute left-1/2 top-1/2 z-[4] h-[112%] w-[110%] max-w-none object-cover object-center"
+        style={{
+          transform:
+            'translate3d(calc(-50% + var(--mx) * -38px), calc(-50% + var(--my) * -24px), 0)'
+        }}
+      />
+
+      {/* Plane 5 (.cover-scrim): Grounded Dark Gradient Scrim for WCAG AA Legibility */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[44%]"
+        style={{
+          background:
+            'linear-gradient(to top, rgba(11,13,20,0.96) 0%, rgba(11,13,20,0.84) 48%, rgba(11,13,20,0) 100%)'
+        }}
+      />
+
+      {/* Plane 6 (.cover-footer): Concise Subtitle, Seal Counter & Primary Action */}
+      <footer className="relative z-[6] flex w-full max-w-2xl flex-col items-center px-6 pb-24 text-center">
+        <p className="max-w-xl font-serif text-base leading-relaxed text-[#efe5cc] drop-shadow-[0_2px_10px_rgba(7,8,13,0.95)]">
+          Unseal thirty-three ancient trials to enter the candlelit 3D library, Latin academy, and vaulted archives.
         </p>
 
-        {/* Minimalist Seal Counter */}
-        <div className="mt-6 font-mono text-[11px] uppercase tracking-[0.28em] text-brass/80">
-          Seals Unbound &nbsp;·&nbsp;{' '}
-          <span className="text-gold">{solvedCount} / 33</span>
+        <div className="mt-3 font-mono text-xs uppercase tracking-[0.24em] text-[#d5b56e]">
+          Seals Unbound &middot; <span className="font-bold text-[#f3dca0]">{solvedCount} / 33</span>
         </div>
 
-        {/* Clean Gilded Hairline Actions */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => {
@@ -124,7 +162,7 @@ export const SanctumGate: React.FC<Props> = ({
               soundEngine.playClick();
               onBeginTrials();
             }}
-            className="group flex items-center gap-2.5 border border-gold/80 bg-gold/10 px-7 py-3 text-xs font-bold uppercase tracking-[0.22em] text-gold backdrop-blur-sm transition-all duration-300 hover:bg-gold hover:text-obsidian hover:shadow-[0_0_35px_rgba(232,196,118,0.45)]"
+            className="flex items-center gap-2.5 rounded-lg bg-gradient-to-r from-[#c9a25e] to-[#e6c373] px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#0b0d14] shadow-[0_8px_28px_rgba(11,13,20,0.75)] transition-[filter,transform] duration-200 hover:-translate-y-0.5 hover:brightness-110"
           >
             <KeyRound className="h-4 w-4" />
             {solvedCount === 0 ? 'Step to the Threshold' : `Resume Trials (${solvedCount}/33)`}
@@ -138,7 +176,7 @@ export const SanctumGate: React.FC<Props> = ({
                 soundEngine.playClick();
                 onEnterLibrary();
               }}
-              className="flex items-center gap-2.5 border border-aether/70 bg-aether/10 px-7 py-3 text-xs font-bold uppercase tracking-[0.22em] text-aether backdrop-blur-sm transition-all duration-300 hover:bg-aether hover:text-obsidian hover:shadow-[0_0_30px_rgba(88,180,209,0.4)]"
+              className="flex items-center gap-2.5 rounded-lg border border-[#5cb8d4]/75 bg-[#0b0d14]/85 px-7 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8fd6ec] backdrop-blur-sm transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#5cb8d4] hover:text-[#0b0d14]"
             >
               <BookOpen className="h-4 w-4" /> Enter 3D Library
             </button>
@@ -152,13 +190,13 @@ export const SanctumGate: React.FC<Props> = ({
                 soundEngine.playSolveChord();
                 onEnterCouncil();
               }}
-              className="flex items-center gap-2 border border-crimson/80 bg-crimson/20 px-6 py-3 text-xs font-bold uppercase tracking-[0.22em] text-gold backdrop-blur-sm transition-all duration-300 hover:bg-crimson/45"
+              className="flex items-center gap-2 rounded-lg border border-crimson/80 bg-[#0b0d14]/85 px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#e6c373] backdrop-blur-sm transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-crimson/45"
             >
               <Sparkles className="h-4 w-4" /> Council of Godheads
             </button>
           )}
         </div>
-      </div>
+      </footer>
     </div>
   );
 };
